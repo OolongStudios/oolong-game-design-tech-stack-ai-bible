@@ -5,7 +5,6 @@ layer: [rendering]
 aliases: [Virtualized Geometry]
 combos: ["[[Lumen]]", "[[Unreal Engine 5]]"]
 ---
-Unreal's virtualized geometry: renders film-quality meshes with millions of triangles by streaming clusters of triangles and drawing only the detail each pixel needs, so LODs aren't made by hand.
-**Use:** dense static meshes (rocks, buildings, photogrammetry) in Unreal 5 and later
-**Not for:** low-poly or stylized art that is already cheap; other engines have no built-in equivalent → hand-made LODs
-**In each engine:** Unreal: Nanite, a per-mesh setting · Unity, Godot, web: no equivalent, use LODs and mesh simplification
+Unreal's virtualized geometry, useful for film-quality meshes without hand-made LODs: https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-virtualized-geometry-in-unreal-engine
+**Use:** dense static meshes like rocks, buildings and scans
+**In each engine:** Unreal: Nanite · Unity, Godot, Web: hand-made LODs

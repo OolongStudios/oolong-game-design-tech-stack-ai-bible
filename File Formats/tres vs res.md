@@ -6,7 +6,6 @@ ai-access: text
 aliases: [.tres, .res, Godot Resource]
 combos: ["[[Godot 4]]", "[[tscn]]"]
 ---
-Godot resources (materials, data, settings) saved as text (.tres) or binary (.res).
-**Use:** .tres for anything an AI or a person should edit: game data, tuning values, item lists, materials
-**Not for:** big generated data like baked meshes, where binary .res is smaller
-**AI view:** .tres is short text an AI can read and change, so put a game's settings in .tres resources and keep code reading from them
+Godot resources as text (.tres) or binary (.res), useful for keeping game data and settings out of code: https://docs.godotengine.org/en/stable/tutorials/scripting/resources.html
+**Use:** .tres for data and tuning an AI or person edits; .res for big generated data
+**AI view:** .tres is short text an AI can read and change

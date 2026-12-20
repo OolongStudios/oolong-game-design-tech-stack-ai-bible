@@ -52,17 +52,16 @@ ai-access: text | mixed | binary   # needed on engine, language, file-format
 aliases: [short names]             # optional
 combos: ["[[Used Together]]"]      # optional
 ---
-One-line definition.
+What it is and what it's useful for, in one line: https://link-to-the-official-docs
 **Use:** when to reach for it
-**Not for:** when not to → [[Alternative]]
 **In each engine:** how Unreal, Unity, Godot and the web do it (techniques)
-**AI view:** what an AI can read or change, and how (engines, languages, file formats, tools)
+**AI view:** what an AI can read or change (engines, languages, file formats, tools)
 **Settings:** exact values (recipes and utilities)
 ```
 
-- Keep each note to about five lines.
+- Keep each note short: only what helps pick and use the technology. The docs link carries the details.
+- Every note except recipes links its official docs (Godot docs, Unity manual, Unreal docs, MDN and so on).
 - Name it the way people actually say it.
-- Anything that changes with engine versions says which version and where it came from.
 - `engines`, `layer` and `ai-access` values must be listed in [[Tags]].
 
 ## Building what the AI reads
@@ -71,7 +70,7 @@ One-line definition.
 python tools/build.py
 ```
 
-This checks every note (type, folder, tags, required lines), then rebuilds `oolong-game-design-tech-stack-ai-bible_build` next to the vault:
+This checks every note (type, folder, tags, required lines, docs link), then rebuilds `oolong-game-design-tech-stack-ai-bible_build` next to the vault:
 
 - `Recipes/<recipe>.md`: the recipe plus the full text of every note it uses
 - `bible.md`: every note in one file

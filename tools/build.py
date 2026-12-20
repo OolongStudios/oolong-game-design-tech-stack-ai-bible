@@ -36,7 +36,7 @@ TYPE_TITLE = {t: title for _, t, title in TYPES}
 NEEDS_SETTINGS = {"recipe", "utility"}
 NEEDS_AI_VIEW = {"engine", "language", "file-format", "tool"}
 NEEDS_AI_ACCESS = {"engine", "language", "file-format"}
-NEEDS_LINK = {"reference"}
+NEEDS_LINK = {"engine", "technique", "language", "file-format", "pipeline", "tool", "game-example", "reference", "utility"}   # every note but recipes links its docs
 LIST_PROPS = ("engines", "layer")   # required, values from Tags.md
 
 
@@ -125,7 +125,7 @@ def main():
             if not lines or lines[0].startswith("**"):
                 errors.append(f"{rel}: first line must be the one-line definition")
             if note["type"] in NEEDS_LINK and not re.search(r"https?://", note["body"]):
-                errors.append(f"{rel}: {note['type']} notes need a link (https://...)")
+                errors.append(f"{rel}: {note['type']} notes need a link to the official docs (https://...)")
             if note["type"] == "utility":
                 tool = path.parent / path.stem
                 if not tool.is_dir() or not any(f.is_file() for f in tool.rglob("*")):

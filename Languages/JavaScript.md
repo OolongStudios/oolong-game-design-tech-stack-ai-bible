@@ -6,7 +6,6 @@ ai-access: text
 aliases: [JS, TypeScript, TS]
 combos: ["[[HTML5 Web Games]]", "[[Canvas]]"]
 ---
-The browser's programming language; TypeScript is JavaScript with types, compiled to JavaScript.
-**Use:** every web game, with or without a library like [[Three.js]] or [[PixiJS]]
-**Not for:** heavy native code in the browser → [[WebAssembly]]
-**AI view:** plain text that runs straight in the browser; one HTML file with a script tag is a complete game
+The browser's programming language (TypeScript adds types): https://developer.mozilla.org/en-US/docs/Web/JavaScript
+**Use:** every web game
+**AI view:** plain text that runs straight in the browser

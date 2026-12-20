@@ -6,9 +6,7 @@ ai-access:
 aliases: []
 combos: []
 ---
-One-line definition.
+What it is and what it's useful for, in one line: https://link-to-the-official-docs
 **Use:** 
-**Not for:**  → [[ ]]
 **In each engine:** 
 **AI view:** 
-**Settings:** 

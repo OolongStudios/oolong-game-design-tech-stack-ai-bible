@@ -5,7 +5,6 @@ layer: [rendering]
 aliases: [HTML Canvas, Canvas 2D]
 combos: ["[[WebGL]]", "[[HTML5 Web Games]]"]
 ---
-The HTML <canvas> element: a drawing surface on a web page, drawn with the 2D API, [[WebGL]] or [[WebGPU]].
-**Use:** every browser game draws into one (or a few stacked) canvases
-**Not for:** menus and text-heavy UI → regular HTML elements on top, often built with [[React]]
-**In each engine:** Web only; Unity, Godot and Unreal web exports also draw into a canvas
+The HTML drawing surface every browser game draws into: https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API
+**Use:** the game view; put menus in regular HTML on top
+**In each engine:** Web: 2D API, [[WebGL]] or [[WebGPU]] · Unity and Godot web exports also draw into a canvas

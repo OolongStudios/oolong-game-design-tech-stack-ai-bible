@@ -6,7 +6,6 @@ ai-access: mixed
 aliases: [.unity, .prefab, Unity YAML]
 combos: ["[[Unity]]", "[[Prefabs]]", "[[meta files]]"]
 ---
-Unity scenes (.unity), prefabs (.prefab) and many assets (.asset, .mat) saved as YAML text when Asset Serialization is set to Force Text.
-**Use:** every Unity project that uses version control or AI help
-**Not for:** hand-writing big scenes from scratch: let the editor or [[Unity MCP]] create them
-**AI view:** text, but long and machine-shaped: objects point at each other by fileID numbers and at assets by GUIDs from [[meta files]], so an AI can tweak values safely but should not invent references
+Unity scenes, prefabs and assets saved as YAML text (Force Text): https://docs.unity3d.com/Manual/TextSceneFormat.html
+**Use:** every Unity project with version control or AI help
+**AI view:** text, but objects point to each other by IDs and GUIDs; an AI can change values but shouldn't invent references

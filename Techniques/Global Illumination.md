@@ -5,7 +5,6 @@ layer: [lighting]
 aliases: [GI, Bounce Lighting]
 combos: ["[[Lumen]]", "[[URP vs HDRP]]"]
 ---
-Light that bounces off surfaces to light other surfaces, instead of only direct light from each lamp.
-**Use:** any 3D game that should look grounded; choose baked for static scenes and speed, real-time for moving light
-**Not for:** flat or unlit stylized art
-**In each engine:** Unreal: [[Lumen]] (real-time) or baked lightmaps · Unity: baked lightmaps and light probes, Adaptive Probe Volumes, real-time options in HDRP ([[URP vs HDRP]]) · Godot 4: LightmapGI (baked), VoxelGI (real-time, per area), SDFGI (real-time, large open scenes, Forward+ only) · Web ([[Three.js]]): baked lightmaps and environment maps; real-time GI is rare
+Bounced light between surfaces, useful for 3D scenes that look grounded: Godot https://docs.godotengine.org/en/stable/tutorials/3d/global_illumination/introduction_to_global_illumination.html · Unity https://docs.unity3d.com/Manual/Lightmappers.html
+**Use:** baked for static scenes, real-time for moving light
+**In each engine:** Unreal: [[Lumen]] or baked lightmaps · Unity: baked lightmaps, light probes, Adaptive Probe Volumes · Godot: LightmapGI (baked), VoxelGI, SDFGI · Web: baked lightmaps in [[Three.js]]

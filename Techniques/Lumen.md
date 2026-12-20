@@ -5,7 +5,6 @@ layer: [lighting]
 aliases: [Lumen GI]
 combos: ["[[Nanite]]", "[[Global Illumination]]", "[[Unreal Engine 5]]"]
 ---
-Unreal's fully dynamic [[Global Illumination]] and reflections: bounced light updates in real time with no lightmap baking.
-**Use:** Unreal projects with moving lights, time of day or changing levels
-**Not for:** low-end hardware or mobile → baked lighting ([[Global Illumination]])
-**In each engine:** Unreal: Lumen (project setting, default in new UE5 projects) · other engines: see [[Global Illumination]]
+Unreal's real-time [[Global Illumination]] and reflections, no baking: https://dev.epicgames.com/documentation/en-us/unreal-engine/lumen-global-illumination-and-reflections-in-unreal-engine
+**Use:** moving lights, time of day, changing levels
+**In each engine:** Unreal: Lumen · others: see [[Global Illumination]]
