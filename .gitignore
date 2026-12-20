@@ -1,0 +1,9 @@
+# Obsidian: per-PC window layout and caches (the shared settings in .obsidian/ are kept)
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+.trash/
+
+# Python
+__pycache__/
+*.pyc

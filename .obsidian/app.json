@@ -1,0 +1,9 @@
+{
+  "userIgnoreFilters": [
+    "tools/",
+    "ai/"
+  ],
+  "newFileLocation": "current",
+  "alwaysUpdateLinks": true,
+  "showUnsupportedFiles": true
+}

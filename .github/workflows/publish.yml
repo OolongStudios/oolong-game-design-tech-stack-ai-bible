@@ -1,0 +1,90 @@
+# Publishes the tech stack bible on every push to main:
+#   website (Quartz)  https://oolongstudios.github.io/oolong-game-design-tech-stack-ai-bible/
+#   AI files          .../ai/bible.md, .../ai/recipes/<recipe>.md, .../llms.txt
+# and commits a rebuilt ai/bible.md back to main if the push changed notes without it.
+name: Publish
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write   # only to commit a rebuilt ai/bible.md
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  QUARTZ_REF: d25a6eabf96751ffca56f8a8139272def7a65041   # Quartz v4.5.2 (site/quartz.config.ts matches this version)
+  SITE_URL: https://oolongstudios.github.io/oolong-game-design-tech-stack-ai-bible
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: bible
+
+      - uses: actions/checkout@v4
+        with:
+          repository: jackyzha0/quartz
+          ref: ${{ env.QUARTZ_REF }}
+          path: quartz
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: quartz/package-lock.json
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check notes and stage the site + AI files
+        run: python bible/site/stage.py stage/content stage/ai "$SITE_URL"
+
+      - name: Commit ai/bible.md if it is out of date
+        working-directory: bible
+        continue-on-error: true   # never block the publish over this
+        run: |
+          if [ -n "$(git status --porcelain -- ai/bible.md)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add ai/bible.md
+            git commit -m "Rebuild ai/bible.md"
+            git push
+          fi
+
+      - name: Build the website
+        working-directory: quartz
+        run: |
+          cp ../bible/site/quartz.config.ts quartz.config.ts
+          npm ci --no-audit --no-fund
+          npx quartz build -d ../stage/content -o ../public
+
+      - name: Add the AI files
+        run: |
+          cp -r stage/ai public/ai
+          cp stage/ai/llms.txt public/llms.txt
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+  deploy:
+    needs: build
+    # GitHub Pages needs a public repo (on this plan); skip the deploy while the repo is private.
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

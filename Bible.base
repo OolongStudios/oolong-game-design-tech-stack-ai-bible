@@ -1,0 +1,71 @@
+filters:
+  and:
+    - file.ext == "md"
+    - type
+views:
+  - type: table
+    name: Everything
+    groupBy:
+      property: type
+      direction: ASC
+    order:
+      - file.name
+      - engines
+      - layer
+      - ai-access
+      - aliases
+  - type: table
+    name: Engines
+    filters:
+      and:
+        - type == "engine"
+    order:
+      - file.name
+      - engines
+      - layer
+      - ai-access
+      - aliases
+  - type: table
+    name: Techniques
+    filters:
+      and:
+        - type == "technique"
+    order:
+      - file.name
+      - engines
+      - layer
+      - ai-access
+      - aliases
+  - type: table
+    name: Languages
+    filters:
+      and:
+        - type == "language"
+    order:
+      - file.name
+      - engines
+      - layer
+      - ai-access
+      - aliases
+  - type: table
+    name: File Formats
+    filters:
+      and:
+        - type == "file-format"
+    order:
+      - file.name
+      - engines
+      - layer
+      - ai-access
+      - aliases
+  - type: table
+    name: Recipes
+    filters:
+      and:
+        - type == "recipe"
+    order:
+      - file.name
+      - engines
+      - layer
+      - ai-access
+      - aliases
