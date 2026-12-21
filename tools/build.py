@@ -19,9 +19,8 @@ TITLE = "AI Game Design Tech Stack Bible"
 
 # folder, type, section title (bible.md lists types in this order)
 TYPES = [
-    ("Keywords", "keywords", "Keyword Sheets"),
-    ("Recipes", "recipe", "Recipes"),
     ("Engines", "engine", "Engines"),
+    ("Recipes", "recipe", "Recipes"),
     ("Techniques", "technique", "Techniques"),
     ("Languages", "language", "Languages"),
     ("File Formats", "file-format", "File Formats"),
@@ -37,7 +36,7 @@ TYPE_TITLE = {t: title for _, t, title in TYPES}
 NEEDS_SETTINGS = {"recipe", "utility"}
 NEEDS_AI_VIEW = {"engine", "language", "file-format", "tool"}
 NEEDS_AI_ACCESS = {"engine", "language", "file-format"}
-NEEDS_LINK = {"keywords", "engine", "technique", "language", "file-format", "pipeline", "tool", "game-example", "reference", "utility"}   # every note but recipes links its docs
+NEEDS_LINK = {"engine", "technique", "language", "file-format", "pipeline", "tool", "game-example", "reference", "utility"}   # every note but recipes links its docs
 LIST_PROPS = ("engines", "layer")   # required, values from Tags.md
 
 
@@ -94,7 +93,7 @@ def main():
                 errors.append(f"{rel}: no properties block (--- ... ---) at the top")
                 continue
             note = {
-                "name": path.stem,
+                "name": props.get("title", "").strip() or path.stem,   # title: for names a file can't have (C#)
                 "rel": rel,
                 "type": props.get("type", "").strip(),
                 "engines": parse_list(props.get("engines", "")),
@@ -105,6 +104,7 @@ def main():
                 "body": body.strip(),
             }
             names.add(note["name"].lower())
+            names.add(path.stem.lower())
             names.update(a.lower() for a in note["aliases"])
 
             if note["type"] not in tags.get("type", set()):
@@ -135,6 +135,10 @@ def main():
                 errors.append(f"{rel}: {note['type']} notes need a **Settings:** line")
             if note["type"] in NEEDS_AI_VIEW and "**AI view:**" not in note["body"]:
                 errors.append(f"{rel}: {note['type']} notes need an **AI view:** line")
+            if note["type"] == "engine" and not re.search(r"(?m)^## ", note["body"]):
+                errors.append(f"{rel}: engine notes need ## sections listing the engine's features (see _Templates/Engine.md)")
+            if note["type"] == "engine" and note["combos"]:
+                errors.append(f"{rel}: engine notes link their pages in the ## sections, not in combos")
             notes.append(note)
 
     # Links to notes that don't exist yet: not errors, just a to-write list.
@@ -154,6 +158,7 @@ def main():
     by_name = {}
     for n in notes:
         by_name[n["name"].lower()] = n
+        by_name.setdefault(Path(n["rel"]).stem.lower(), n)
         for a in n["aliases"]:
             by_name.setdefault(a.lower(), n)
 
@@ -165,10 +170,12 @@ def main():
     ]
 
     def entry(n):
-        aka = f" (aka {', '.join(n['aliases'])})" if n["aliases"] else ""
+        aliases = [a for a in n["aliases"] if a.lower() != n["name"].lower()]
+        aka = f" (aka {', '.join(aliases)})" if aliases else ""
         meta = f"*Engines: {', '.join(n['engines'])} · Layer: {', '.join(n['layer'])}"
         meta += f" · AI access: {n['ai-access']}*" if n["ai-access"] else "*"
-        lines = [f"### {n['name']}{aka}", meta, plain(n["body"])]
+        body = re.sub(r"(?m)^## ", "#### ", plain(n["body"]))   # a note's sections sit under its ### heading
+        lines = [f"### {n['name']}{aka}", meta, body]
         if n["combos"]:
             lines.append(f"**Combos:** {', '.join(plain(c) for c in n['combos'])}")
         return lines + [""]

@@ -4,278 +4,284 @@ Use these terms exactly as defined here, including their Settings.
 Each note says which engines it applies to and how readable it is for an AI (ai-access: text, mixed or binary).
 If you use a technology or technique that isn't defined here, say so.
 
-## Keyword Sheets
+## Engines
 
-### Blender Keywords (aka Blender 5.2 Keywords)
-*Engines: any · Layer: art, animation*
-Keyword sheet for Blender 5.2 LTS: 3D asset authoring and export, and Grease Pencil 2D: https://docs.blender.org/api/current/index.html
+### Godot 4 (aka Godot, Godot 4.7)
+*Engines: godot · Layer: rendering, lighting, scripting, data, editor · AI access: text*
+Free, open-source 2D and 3D engine built from a tree of nodes, scripted in GDScript; this page covers Godot 4.6 and 4.7: https://docs.godotengine.org/en/stable/
+**Use:** 2D, HD-2D and stylized 3D; projects an AI builds from the files
+**AI view:** the most AI-friendly: scenes, resources and scripts are all short, readable text
 
-**3D · Authoring and export**
-See: Blender in Game Engines · Unit Scale · Normal Maps · ORM Channel Packing · Import Collision Shapes · Shader Languages
-- Quad topology, subdivision-ready (no n-gons, clean edge loops)
-- Watertight manifold mesh (no holes or flipped normals)
-- Weighted Normals / Bevel Weights (hard-surface shading without high poly)
-- Geometry Nodes (procedural scatter, cables, modular assembly)
-- Applied transforms (scale 1, rotation 0)
-- MikkTSpace tangent space (normal maps that match across engines)
-- High-to-low poly cage bake (clean normal and AO bakes)
-- UDIM tiles (multi-tile UVs for hero assets)
-- ORM channel packing (sRGB albedo and emissive; linear roughness, metal, AO, normal)
-- 16-bit PNG / OpenEXR (banding-free height, displacement, normals)
-- Cycles / EEVEE (path-traced and real-time renderers)
-- glTF 2.0 / FBX / OpenUSD (export formats; see Blender in Game Engines)
-- MaterialX (engine-agnostic shader graphs)
-- Max 4 bone influences per vertex (GPU skinning limit in many engines)
-- T-pose / A-pose bind pose + ARKit 52 shape keys (rigs and face blendshapes)
-- VAT, Vertex Animation Textures (baked cloth, fluid, destruction)
+#### Code and project files
+- GDScript: the main scripting language; C# in the .NET build
+- Godot Scene Tree: everything is a tree of nodes; scenes instance other scenes
+- tscn: scenes saved as short text
+- tres vs res: resources as text (.tres) or binary (.res)
+- 1 unit = 1 m: ArrayMesh and glTF 2.0
+- .blend import: needs Blender's path in Editor Settings
 
-**2D · Grease Pencil 3**
-See: Sprite Animation
-- Grease Pencil 3 (stroke and fill drawing in 3D space)
-- Delaunay fill solver (5.2: fills without gaps)
-- Bézier / NURBS / Catmull-Rom curves (5.2: curve stroke types)
-- Dots and squares material rendering (5.2)
-- Textured brushes
-- Line Art modifier (3D silhouettes and creases as ink lines)
-- Modifier stack: Time Offset, Thickness, Noise, Build, Opacity
-- Layers and layer groups (with holdout and self-overlap control)
-- Drawing planes in 3D (2D layers with camera parallax)
-- Onion skinning + stroke interpolation (in-betweens)
-- Lights and world lighting on strokes
-- SVG / PDF import and export (vector interchange)
-**Combos:** Blender, Blender in Game Engines, Cascadeur
+#### Renderer and performance
+- **Forward+ / Mobile / Compatibility**: the three renderers; Forward+ is clustered forward for desktop, with hundreds of dynamic lights
+- RenderingDevice: Vulkan, Direct3D 12 and Metal with SPIR-V shaders; OpenGL / WebGL 2 for Compatibility
+- **HDR output**: HDR display output (4.7)
+- **Compositor + CompositorEffect**: custom render passes and compute
+- MultiMeshInstance3D: GPU instancing
+- Automatic mesh LOD + Visibility Ranges: distance fade and culling, HLOD
+- OccluderInstance3D: baked CPU occlusion culling
+- ResourceLoader background loading: no built-in streaming system
 
-### Godot 4 Keywords (aka Godot Keywords, Godot 4.7 Keywords)
-*Engines: godot · Layer: rendering, lighting, build*
-Keyword sheet for Godot 4.6 and 4.7, 3D and 2D, for prompts and planning: https://docs.godotengine.org/en/stable/
+#### Lighting and shadows
+- SDFGI: real-time signed-distance-field GI for big scenes (Forward+)
+- VoxelGI: voxel GI for a set area, real-time light changes
+- LightmapGI: baked lightmaps on the GPU
+- **AreaLight3D**: rectangular area lights with soft shadows (4.7)
+- DirectionalLight3D PSSM 4 splits: cascaded shadow maps, PCSS-style soft shadows
+- **ReflectionProbe**: local box-projected reflections
+- VolumetricFog + FogVolume: volumetric fog and fog boxes
 
-**3D · Renderer and geometry**
-See: Graphics APIs · GPU Instancing and Batching · LOD and HLOD · Occlusion Culling · Physics Engines · Unit Scale
-- Forward+ renderer (clustered forward, desktop)
-- RenderingDevice (Vulkan / Direct3D 12 / Metal backend, SPIR-V shaders)
-- HDR output (4.7: HDR display output)
-- Clustered lighting (hundreds of dynamic lights)
-- Compositor + CompositorEffect (custom render passes and compute)
-- MultiMeshInstance3D (GPU instancing)
-- ArrayMesh / glTF 2.0 (1 unit = 1 meter)
-- Visibility Ranges (distance LOD fade and culling, HLOD)
-- OccluderInstance3D (CPU occlusion culling)
-- Jolt Physics (default 3D physics for new projects since 4.6)
-- IKModifier3D (4.6: built-in 3D IK, with TwoBoneIK3D, FABRIK3D, CCDIK3D and more)
+#### Materials, shaders and post
+- .gdshader / VisualShader: GLSL-like shader code or a node graph; inline previews in the text editor (4.7)
+- StandardMaterial3D / ORMMaterial3D: R = AO, G = Roughness, B = Metallic
+- Normal Maps: OpenGL-style (green up)
+- **Clearcoat · Anisotropy · Subsurface Scattering · Backlight · Parallax**: material features
+- **SSAO / SSIL / SSR**: screen-space AO, indirect light and reflections
+- Decal node: projected decals
+- TAA + FSR 2.2: temporal AA and upscaling
+- ACES / AgX: in WorldEnvironment; glow blends before tonemapping since 4.6
 
-**3D · Lighting, GI and shadows**
-See: Global Illumination · Shadow Maps · Volumetric Fog
-- SDFGI (real-time signed-distance-field GI for big scenes, Forward+)
-- VoxelGI (voxel GI for a set area, real-time light changes)
-- LightmapGI (baked lightmaps on the GPU)
-- AreaLight3D (4.7: rectangular area lights with soft shadows)
-- Soft shadows, PCSS-style (contact-hardening shadows)
-- DirectionalLight3D PSSM 4 splits (cascaded shadow maps)
-- ReflectionProbe (local box-projected reflections)
-- VolumetricFog + FogVolume (volumetric fog boxes)
+#### 2D
+- TileMapLayer: one node per tile layer (replaces TileMap), with TileSet + TileSetAtlasSource and Terrains for auto-tiling
+- Sprite2D / AnimatedSprite2D: with SpriteFrames, AnimationPlayer and Skeleton2D
+- **Polygon2D / Line2D / MultiMeshInstance2D**: vector and instanced 2D
+- **canvas_item shaders**: custom 2D shaders
+- PointLight2D · DirectionalLight2D · LightOccluder2D: 2D lights and shadow casters; CanvasTexture for normal maps
+- **CanvasGroup**: children blend as one when they overlap
+- **CanvasModulate**: global 2D tint, for day and night
+- Y Sort Enabled · z_index: top-down depth sorting
+- **Parallax2D**: parallax layers (replaces ParallaxBackground)
+- **NavigationRegion2D + NavigationPolygon**: 2D pathfinding
+- Texture Filter: Nearest + Snap 2D Transforms to Pixel: crisp pixel art, with the viewport stretch mode
 
-**3D · Materials, shaders and post**
-See: Shader Languages · ORM Channel Packing · Normal Maps · Decals · Upscaling and Anti-Aliasing · Tone Mapping
-- StandardMaterial3D / ORMMaterial3D (R = AO, G = Roughness, B = Metallic)
-- .gdshader / VisualShader (shader code or node graph)
-- Inline shader previews (4.7: in the text shader editor)
-- Clearcoat, Anisotropy, Subsurface Scattering, Backlight, Parallax
-- SSAO / SSIL / SSR (screen-space AO, indirect light and reflections)
-- TAA + FSR 2.2 (temporal AA and upscaling)
-- WorldEnvironment + ACES / AgX tonemapping (glow blends before tonemapping since 4.6)
+#### Physics, animation and import
+- Jolt: default 3D physics for new projects since 4.6; Godot Physics in 2D
+- **IKModifier3D**: built-in 3D IK with TwoBoneIK3D, FABRIK3D, CCDIK3D (4.6)
+- -col / -colonly: collision from mesh name suffixes
 
-**2D · TileMapLayer and CanvasItem**
-See: Pixel Art Setup · Sprite Animation · 2D Lighting · 2D Draw Order
-- TileMapLayer (one node per tile layer; replaces TileMap)
-- TileSet + TileSetAtlasSource (tile sheet and tile data)
-- Terrains (auto-tiling rules)
-- Sprite2D / AnimatedSprite2D (SpriteFrames)
-- Polygon2D / Line2D / MultiMeshInstance2D (vector and instanced 2D)
-- canvas_item shaders (2D custom shaders)
-- CanvasTexture (diffuse + normal + specular for 2D lighting)
-- PointLight2D / DirectionalLight2D (2D lights)
-- LightOccluder2D + OccluderPolygon2D (2D shadow casters)
-- CanvasGroup (merge children so overlaps blend as one)
-- CanvasModulate (global 2D tint, day and night)
-- Y Sort Enabled (top-down depth sorting)
-- Parallax2D (replaces ParallaxBackground)
-- NavigationRegion2D + NavigationPolygon (2D pathfinding)
-- Texture Filter: Nearest + Snap 2D Transforms to Pixel (crisp pixel art)
-**Combos:** Godot 4, TileMapLayer, Godot Scene Tree, tres vs res
+#### Multiplayer
+- Godot High-Level Multiplayer: ENetMultiplayerPeer, per-node multiplayer authority, GodotSteam for Steam
+- Host or headless server: one player hosts, or run headless
+- Client-Side Prediction: written by hand
 
-### Unity 6 Keywords (aka Unity Keywords, Unity 6.7 Keywords)
-*Engines: unity · Layer: rendering, lighting, build*
-Keyword sheet for Unity 6.7 LTS with URP, 3D and 2D, for prompts and planning: https://docs.unity3d.com/Manual/index.html
-Built-In Render Pipeline is deprecated (since 6.5) and HDRP gets no new features; URP is where Unity is adding features.
+#### AI tooling
+- **Community MCP servers**: no official one yet (compare Unity MCP)
 
-**3D · Pipeline, batching and culling**
-See: GPU Instancing and Batching · Occlusion Culling · Graphics APIs
-- URP, Universal Render Pipeline (the main render pipeline; see URP vs HDRP)
-- Forward+ (clustered forward; no per-object light limit)
-- Deferred+ (clustered deferred path)
-- Render Graph (pass-level resource and render target management)
-- SRP Batcher (fast batching of shader constant buffers)
-- GPU Resident Drawer (automatic GPU instanced drawing)
-- BatchRendererGroup, BRG (low-level instanced batch API)
-- GPU Occlusion Culling (Hi-Z depth buffer culling)
+#### Docs
+- Godot Docs
 
-**3D · Lighting, GI and shadows**
-See: Global Illumination · Shadow Maps · Volumetric Fog
-- Surface Cache GI (6.7: real-time indirect diffuse, no baking; replaces Enlighten Realtime GI, now deprecated)
-- Adaptive Probe Volumes, APV (probe-based indirect lighting)
-- APV Sky Occlusion (outdoor bounce dimming)
-- APV Lighting Scenario Blending (time-of-day crossfade)
-- APV Disk Streaming (probe streaming for big worlds)
-- Progressive GPU Lightmapper (baked lightmaps)
-- Shadowmask / Distance Shadowmask (mixed static and dynamic shadows)
-- Shadow atlas resolution up to 8192 (main and additional lights)
-- Directional light cascades (1 to 4 cascades)
-- Soft shadows, PCF (percentage-closer filtering)
-- Light Cookies (projected light masks, color supported)
-- Inverse-square attenuation (physically based falloff)
-- Rendering Layers (light and decal culling layers)
+### HTML5 Web Games (aka Web Games, Browser Games, HTML Games)
+*Engines: web · Layer: rendering, scripting · AI access: text*
+Browser games in HTML and JavaScript: Three.js or React Three Fiber in 3D, PixiJS or Canvas 2D in 2D: https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API
+**Use:** quick prototypes, game jams, games shared by link
+**AI view:** all text: one HTML file can be the whole game
 
-**3D · Materials, shaders and post**
-See: Shader Languages · ORM Channel Packing · Normal Maps · Decals · Upscaling and Anti-Aliasing · Tone Mapping
-- URP Lit / Complex Lit (PBR shaders)
-- Clear Coat (second transparent layer)
-- Detail Normal Map (close-up surface detail)
-- Parallax / Height Map (fake depth without geometry)
-- Decal Renderer Feature (DBuffer or screen-space decals)
-- Metallic/Smoothness map (R = Metallic, A = Smoothness, the inverse of roughness)
-- Separate occlusion map (AO texture slot)
-- Mipmap Streaming (memory-budgeted texture mips)
-- STP, Spatial-Temporal Post-processing (upscaling and AA)
-- HDR color buffer, RGBA16F (linear floating-point color)
+#### Code and platform
+- JavaScript: all game code, TypeScript included
+- React: UI and React Three Fiber scenes
+- Canvas: the HTML element everything draws into
+- WebGL · WebGPU: the browser's GPU APIs; WebGPU adds compute shaders
+- WebAssembly: fast native code in the browser (physics, Unity and Godot web exports)
+- 1 unit = 1 m: glTF and Three.js
 
-**2D · URP 2D and Tilemaps**
-See: Pixel Art Setup · Sprite Animation · 2D Lighting · 2D Draw Order · TileMapLayer
-- 2D Renderer (URP's 2D lighting and sorting pipeline asset)
-- Grid + Tilemap (rectangular, isometric and hex tile layers)
-- Tilemap Renderer modes: Chunk / Individual / SRP Batch
-- Rule Tile / Animated Tile (auto-tiling by neighbors, animated frames)
-- SpriteRenderer + Sprite Atlas v2 (batched sprite sheets)
-- 2D Animation: Sprite Skin, PSD Importer (skeletal 2D from layered Photoshop files)
-- Sprite Shape (spline-based 2D terrain)
-- Light 2D: Freeform, Sprite, Spot, Global (2D lights)
-- Shadow Caster 2D / Composite Shadow Caster 2D (2D shadows)
-- Secondary Textures: _NormalMap, _MaskTex (normal and mask maps for lit sprites)
-- Sprite-Lit-Default / Sprite-Unlit-Default (2D shader presets)
-- Transparency Sort Mode: Custom Axis (Y-sorting for 2.5D and isometric)
-- Sorting Layer / Order in Layer / Sorting Group (draw order)
-- Sprite Mask (show inside or outside a mask)
-- Pixel Perfect Camera (reference resolution and pixel snapping)
-- TilemapCollider2D + CompositeCollider2D (merged 2D collision)
+#### 3D (Three.js and React Three Fiber)
+- WebGPURenderer: WebGPU renderer that falls back to WebGL 2
+- TSL · GLSL ShaderMaterial: Three Shading Language node shaders, or custom vertex and fragment shaders
+- **React Three Fiber + @react-three/drei**: Three.js in React, with Instances, Merged and PerformanceMonitor
+- glTF 2.0 / .glb + GLTFLoader: the standard web 3D model format
+- **Draco / Meshopt**: mesh compression
+- **KTX2 / Basis Universal**: GPU-compressed textures, low memory
+- **MeshStandardMaterial / MeshPhysicalMaterial**: PBR, with clearcoat and transmission
+- glTF ORM: occlusion R, roughness G, metallic B
+- PMREMGenerator: prefiltered environment lighting; bake lightmaps for GI
+- Light shadow maps: PCF soft shadows
+- ACESFilmicToneMapping / AgXToneMapping: filmic tone curves
+- InstancedMesh / mergeGeometries: fewer draw calls
+- THREE.LOD: hand-made LOD levels
+- DecalGeometry: projected decals
+- Fog / FogExp2: distance fog, not volumetric
+- Lazy-loaded .glb chunks: load parts of the world on demand
+- **three-mesh-bvh**: fast raycasts and collision
+- Rapier: WebAssembly physics, 2D and 3D, deterministic option
+- [[Upscaling and Anti-Aliasing|frameloop="demand" + dpr={[1, 2]}]]: render only when needed, cap the pixel ratio
 
-**AI tooling**
-- Unity MCP (MCP server in the AI Assistant package)
-**Combos:** Unity, URP vs HDRP, Prefabs, Unity MCP
+#### 2D (PixiJS v8 and Canvas 2D)
+- PixiJS: WebGPU renderer that falls back to WebGL 2, with WGSL / GLSL custom shaders
+- ParticleContainer: many sprites in one batch
+- **Sprite / TilingSprite / NineSliceSprite**: the basic sprite types
+- AnimatedSprite · Spine: frame animation and the Spine skeletal runtime
+- **MeshPlane / MeshRope / PerspectiveMesh**: deformable 2D meshes
+- **BitmapText**: fast atlas-based text
+- **AssetPack · TexturePacker**: asset packing, compression and sprite sheet atlases
+- pixi-filters: displacement, CRT, glitch, shockwave, and custom light shaders
+- zIndex + sortableChildren: draw order
+- scaleMode 'nearest' + roundPixels: crisp pixel art; imageSmoothingEnabled = false in Canvas 2D
+- **RenderTexture**: draw offscreen and reuse
+- **devicePixelRatio scaling**: sharp canvas on high-DPI screens
+- Tile maps: draw tiles to the canvas or use a library
 
-### Unreal Engine 5 Keywords (aka UE5 Keywords, Unreal Keywords)
-*Engines: unreal · Layer: rendering, lighting, build*
-Keyword sheet for Unreal Engine 5 (5.8 and 5.9), 3D and 2D, for prompts and planning: https://dev.epicgames.com/documentation/en-us/unreal-engine
+#### Docs
+- MDN Canvas API
 
-**3D · Pipeline, geometry and worlds**
-See: LOD and HLOD · World Streaming · Unit Scale · Import Collision Shapes · Graphics APIs
-- DirectX 12 / Vulkan / Metal (RHI backends)
-- Nanite (LOD-less micropolygon cluster rendering)
-- Nanite Tessellation (displacement maps tessellated by Nanite)
-- Nanite Foliage (modeled leaf clusters, no alpha-card overdraw)
-- Nanite Skeletal Meshes (virtualized skinned character geometry)
-- Mesh Terrain (5.8, experimental: mesh-based terrain with overhangs, tunnels and floating islands)
-- Procedural Vegetation Editor (5.8, experimental: grows Nanite-ready vegetation)
-- PCG Framework (procedural content generation graphs)
-- World Partition + OFPA (One File Per Actor streaming grid)
-- HLOD (Hierarchical Level of Detail distant proxies)
-- 1 uu = 1 cm (Unreal unit scale)
-- UCX_ / UBX_ / USP_ (convex, box, sphere collision mesh prefixes)
-- PSO Precaching (avoids shader compilation hitches)
+### Unity (aka Unity 6, Unity 6.7)
+*Engines: unity · Layer: rendering, lighting, scripting, editor · AI access: mixed*
+2D and 3D engine scripted in C#, for PC, mobile and consoles; this page covers Unity 6.7 LTS with URP: https://docs.unity3d.com/Manual/index.html
+**Use:** 2D or 3D games for PC, mobile and consoles
+**AI view:** mixed: C# is text; scenes and prefabs are long YAML files tied together by GUIDs in .meta files; Unity MCP lets an AI work in the editor
+**Settings:** Asset Serialization: Force Text · Visible Meta Files · URP (Built-In Render Pipeline is deprecated since 6.5; HDRP gets no new features)
 
-**3D · Lighting, GI and shadows**
-See: Global Illumination · Shadow Maps · Volumetric Fog
-- Lumen Global Illumination (real-time multi-bounce GI)
-- Lumen Lite (5.8: faster Lumen mode using irradiance fields with probe occlusion)
-- Lumen Surface Cache (mesh cards storing indirect diffuse)
-- Lumen Reflections, Hit Lighting (ray-traced specular reflections)
-- MegaLights (production-ready in 5.8: hundreds of shadowed dynamic lights)
-- Virtual Shadow Maps, VSM (16K virtual page-table shadows)
-- Ray-Traced Shadows / RTAO (hardware ray-traced shadows and AO)
-- Volumetric Lightmap (indirect light grid for moving objects)
-- Exponential Height Fog + Volumetric Cloud (atmosphere)
+#### Code and project files
+- C#: all gameplay code
+- Prefabs: reusable object templates, with Prefab Variants
+- Unity YAML Scenes: .unity scenes and .prefab files saved as text
+- meta files: the GUID beside every asset that links it to everything else
+- 1 unit = 1 m
+- .blend import: needs Blender installed; FBX and glTF also import
 
-**3D · Materials, shaders and post**
-See: Shader Languages · ORM Channel Packing · Normal Maps · Decals · Upscaling and Anti-Aliasing · Tone Mapping
-- Substrate (multi-layer slab-based material framework)
-- Toon Shader (5.8, experimental: stylized shading model on Substrate)
-- Substrate Clear Coat / SSS / Glint (layered coats, skin, microflakes)
-- ORM channel packing (R = AO, G = Roughness, B = Metallic)
-- Runtime Virtual Texturing, RVT (terrain blending and large-texture streaming)
-- DBuffer Decals (projected surface detail before the base pass)
-- De-lit albedo (no baked shadows in base color)
-- Accumulation Depth of Field (5.8: film-style real-time depth of field)
-- TSR (Temporal Super Resolution upscaling and AA)
-- ACEScg / AgX (wide-gamut filmic color)
+#### Render pipeline and performance
+- URP: Universal Render Pipeline, the one Unity is adding features to
+- **Forward+ / Deferred+**: clustered forward and deferred paths, no per-object light limit
+- **Render Graph**: pass-level management of render targets and resources
+- DirectX 11/12, Vulkan, Metal: plus WebGL 2 and WebGPU for web builds
+- SRP Batcher · GPU Resident Drawer · BatchRendererGroup: fewer, cheaper draw calls
+- GPU Occlusion Culling: Hi-Z depth culling, with the GPU Resident Drawer
+- LOD Group: hand-made LOD meshes per object
+- Additive scenes · Addressables: load parts of a big world on demand
+- **Mipmap Streaming**: texture mips within a memory budget
 
-**2D · Paper2D and PaperZD**
-See: Pixel Art Setup · Sprite Animation · 2D Lighting · 2D Draw Order · TileMapLayer
-- Paper2D (built-in 2D sprite and tile map plugin)
-- PaperZD (2D animation state machines, notifies, montages)
-- PaperSpriteComponent (static sprite quad)
-- PaperFlipbookComponent (frame-by-frame sprite animation)
-- PaperTileMapComponent + PaperTileSet (2D grid layers and tile definitions)
-- PPU (pixels per Unreal unit)
-- OrthoWidth (orthographic camera size)
-- Masked / Translucent Unlit Sprite Material (flat 2D shading)
-- Lit Sprite Material (normal-mapped, lit sprites for HD-2D)
-- Nearest texture filtering (crisp pixel art)
-- Translucency Sort Policy: Sort Along Axis (depth layering order)
-- Shrink-wrapped / Polygon / Box sprite collision
-- Constrain to Plane (lock movement to a 2D plane)
-- Sprite Sockets (attach points for VFX and weapons)
+#### Lighting and shadows
+- Surface Cache GI: real-time indirect diffuse with no baking (6.7; replaces Enlighten Realtime GI)
+- Adaptive Probe Volumes (APV): probe lighting, with Sky Occlusion, Lighting Scenario Blending (time of day) and Disk Streaming
+- Progressive GPU Lightmapper: baked lightmaps
+- Shadow atlas · cascades · PCF: atlas up to 8192, 1 to 4 directional cascades, soft shadows
+- Shadowmask / Distance Shadowmask: baked static shadows mixed with real-time ones
+- **Light Cookies**: projected, colored light masks
+- **Rendering Layers**: choose which lights and decals touch which objects
+- **Inverse-square attenuation**: physically based light falloff
+- Volumetric Fog: HDRP only; URP needs a renderer feature or an asset
 
-**AI tooling**
-- MCP plugin (5.8, experimental: lets an LLM read and change Blueprints, assets, levels, materials and meshes)
-**Combos:** Unreal Engine 5, Nanite, Lumen, Blueprints
+#### Materials, shaders and post
+- Shader Graph · HLSL: node shaders or code
+- **URP Lit / Complex Lit**: the PBR shaders, Complex Lit adds Clear Coat
+- Metallic/Smoothness map: R = Metallic, A = Smoothness (1 minus roughness), AO as its own map
+- Normal and Detail Normal maps: OpenGL-style (green up)
+- **Parallax / Height Map**: fake depth without extra geometry
+- Decal Renderer Feature: DBuffer or screen-space decals
+- STP: Spatial-Temporal Post-processing, upscaling and AA
+- Neutral / ACES: on an HDR (RGBA16F) color buffer
 
-### Web Keywords (aka HTML5 Keywords, Three.js Keywords, PixiJS Keywords)
-*Engines: web · Layer: rendering, build*
-Keyword sheet for browser games: Three.js / React Three Fiber in 3D, PixiJS / Canvas 2D in 2D: https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API
+#### 2D
+- **2D Renderer**: URP's 2D pipeline asset, for 2D lights and sorting
+- Grid + Tilemap: rectangular, isometric and hex tile layers, painted with the Tile Palette; renderer modes Chunk, Individual, SRP Batch
+- **Rule Tile / Animated Tile**: auto-tiling by neighbors, animated tiles
+- **SpriteRenderer + Sprite Atlas v2**: sprites batched from sheets
+- Animator + 2D Animation: Sprite Skin and PSD Importer for skeletal 2D from layered Photoshop files
+- **Sprite Shape**: spline-based 2D terrain
+- Light 2D · Shadow Caster 2D: Freeform, Sprite, Spot and Global lights; normal maps via Secondary Textures (_NormalMap, _MaskTex)
+- Sorting Layers · Order in Layer · Sorting Group: plus Transparency Sort Mode: Custom Axis for Y-sorting
+- **Sprite Mask**: show sprites only inside or outside a mask
+- Pixel Perfect Camera: reference resolution and pixel snapping, with Point filter mode
+- TilemapCollider2D + CompositeCollider2D: merged 2D collision on Box2D
 
-**3D · Three.js and React Three Fiber**
-See: Three.js · React · WebGPU · GPU Instancing and Batching · Tone Mapping · Physics Engines
-- WebGPURenderer (WebGPU, falls back to WebGL 2)
-- Compute shaders (WebGPU GPU compute)
-- TSL, Three Shading Language (node-based shaders for WebGPU and WebGL)
-- GLSL ShaderMaterial (custom vertex and fragment shaders)
-- React Three Fiber + @react-three/drei (Instances, Merged, PerformanceMonitor)
-- glTF 2.0 / .glb + GLTFLoader (standard web 3D models)
-- Draco / Meshopt (mesh compression)
-- KTX2 / Basis Universal (GPU-compressed textures, low memory)
-- MeshStandardMaterial / MeshPhysicalMaterial (PBR, clearcoat, transmission)
-- PMREMGenerator (prefiltered environment lighting)
-- ACESFilmicToneMapping (filmic tone curve)
-- InstancedMesh / mergeGeometries (fewer draw calls)
-- three-mesh-bvh (fast raycasts and collision)
-- Rapier (WebAssembly physics, 2D and 3D, deterministic option)
-- frameloop="demand" + dpr={[1, 2]} (R3F: render only when needed, cap pixel ratio)
+#### Physics and import
+- PhysX · Box2D: 3D and 2D physics
+- Generate Colliders · Mesh Collider: collision from imported meshes
 
-**2D · PixiJS v8 and Canvas 2D**
-See: PixiJS · Canvas · Pixel Art Setup · Sprite Animation
-- PixiJS v8 WebGPU renderer (falls back to WebGL 2)
-- WGSL / GLSL custom shaders
-- ParticleContainer (many sprites in one batch)
-- Sprite / AnimatedSprite / TilingSprite / NineSliceSprite
-- MeshPlane / MeshRope / PerspectiveMesh (deformable 2D meshes)
-- BitmapText (fast atlas-based text)
-- AssetPack (asset packing, compression and manifests)
-- TexturePacker (sprite sheet atlases)
-- Spine (skeletal 2D animation runtime for PixiJS)
-- pixi-filters (displacement, CRT, glitch, shockwave)
-- scaleMode 'nearest' + roundPixels (crisp pixel art)
-- RenderTexture (draw offscreen and reuse)
-- devicePixelRatio scaling (sharp canvas on high-DPI screens)
-- imageSmoothingEnabled = false (crisp pixels in Canvas 2D)
-**Combos:** HTML5 Web Games, Three.js, PixiJS, Canvas, WebGPU, React
+#### Multiplayer
+- Netcode for GameObjects: Unity's own server-authoritative netcode
+- Photon: Photon Fusion, with Client-Side Prediction built in
+- Host mode · server build: Unity Relay for players behind home routers
+
+#### AI tooling
+- Unity MCP: MCP server in the AI Assistant package, so an AI can work in the editor
+
+#### Docs
+- Unity Manual
+
+### Unreal Engine 5 (aka Unreal, UE5)
+*Engines: unreal · Layer: rendering, lighting, scripting, editor · AI access: binary*
+Epic's 3D engine for the highest visual fidelity and big worlds; this page covers Unreal Engine 5.8 and 5.9: https://dev.epicgames.com/documentation/en-us/unreal-engine
+**Use:** high-end 3D and big worlds
+**AI view:** hard for AI: levels, assets and Blueprints are binary .uasset files; only C++ is text. An experimental MCP plugin (5.8) lets an AI work in the editor; Unreal Engine 6 moves gameplay to Verse
+
+#### Code and project files
+- Unreal C++: the only text-based gameplay code
+- Blueprints: visual scripting, saved as binary assets
+- Verse: UEFN today, Unreal Engine 6 gameplay next
+- uasset: the binary file behind every level and asset
+- 1 uu = 1 cm: Unreal units are centimeters
+- FBX · glTF · USD import: no .blend import
+
+#### Geometry and worlds
+- Nanite: LOD-less micropolygon rendering, with Nanite Tessellation, Nanite Foliage and Nanite Skeletal Meshes
+- **Mesh Terrain**: mesh-based terrain with overhangs, tunnels and floating islands (5.8, experimental)
+- **Procedural Vegetation Editor**: grows Nanite-ready vegetation (5.8, experimental)
+- **PCG Framework**: procedural content generation graphs
+- World Partition + OFPA: streaming grid with One File Per Actor
+- HLOD: distant proxies for streamed-out cells
+- Instanced Static Mesh / HISM: instancing outside Nanite
+- Occlusion Culling: on by default, with Nanite's own culling
+
+#### Rendering and performance
+- DirectX 12 / Vulkan / Metal: RHI backends
+- **PSO Precaching**: avoids shader-compile hitches
+- TSR: Temporal Super Resolution, upscaling and AA
+- **Scalability settings**: one renderer, scaled per platform (no pipeline choice)
+
+#### Lighting and shadows
+- Lumen: real-time multi-bounce GI, with Lumen Lite (5.8: irradiance fields with probe occlusion), the Surface Cache, and Hit Lighting reflections
+- **MegaLights**: hundreds of shadowed dynamic lights (production-ready in 5.8)
+- Virtual Shadow Maps (VSM): 16K virtual page-table shadows; ray-traced shadows and RTAO on supported hardware
+- Volumetric Lightmap: baked indirect light for moving objects
+- Exponential Height Fog · Local Fog Volumes · Volumetric Cloud: atmosphere
+
+#### Materials, shaders and post
+- Material Editor · Substrate: node materials on the slab-based Substrate framework; HLSL in Custom nodes
+- **Substrate Clear Coat / SSS / Glint**: layered coats, skin, microflakes
+- **Toon Shader**: stylized shading on Substrate (5.8, experimental)
+- ORM: R = AO, G = Roughness, B = Metallic
+- Normal Maps: DirectX-style (green down); flip the green channel for maps from other tools
+- **Runtime Virtual Texturing (RVT)**: terrain blending and large-texture streaming
+- DBuffer Decals: projected detail before the base pass
+- **De-lit albedo**: no baked shadows in base color
+- **Accumulation Depth of Field**: film-style real-time depth of field (5.8)
+- Filmic tonemapper: ACES-based, with ACEScg / AgX wide-gamut color
+
+#### 2D (Paper2D and PaperZD)
+- **Paper2D**: built-in sprite and tile map plugin, little used for big 2D games
+- PaperFlipbook + PaperZD: frame animation with state machines, notifies and montages
+- **PaperSpriteComponent**: a static sprite quad
+- PaperTileMapComponent + PaperTileSet: 2D grid layers and tile definitions
+- Nearest filtering · PPU · OrthoWidth: crisp pixel art, pixels per unit, orthographic camera size
+- **Masked / Translucent Unlit Sprite Material**: flat 2D shading
+- Lit Sprite Material: normal-mapped sprites lit by Lumen, for HD-2D
+- Translucency Sort Policy: Sort Along Axis: depth layering
+- **Sprite collision**: shrink-wrapped, polygon or box
+- **Constrain to Plane**: lock movement to a 2D plane
+- **Sprite Sockets**: attach points for VFX and weapons
+
+#### Physics and import
+- Chaos: physics and destruction
+- UCX_ / UBX_ / USP_: convex, box and sphere collision from mesh name prefixes
+
+#### Multiplayer
+- Unreal Replication: built-in, server-authoritative replication
+- Listen or dedicated server: both built in
+- Client-Side Prediction: built into the Character Movement Component
+
+#### AI tooling
+- **MCP plugin**: lets an AI read and change Blueprints, assets, levels, materials and meshes (5.8, experimental)
+
+#### Docs
+- Unreal Engine Docs · The Road to UE 6
 
 ## Recipes
 
@@ -303,37 +309,6 @@ Choose the engine by how much of the work an AI will do from the files.
 **Use:** Godot 4 · Unity · Unreal Engine 5 · HTML5 Web Games · tscn · tres vs res · Unity MCP · Blueprints · Verse
 **Settings:** prototype → one HTML file · AI does most of the work → Godot · Unity: Force Text plus Unity MCP · Unreal: C++ over Blueprints, Verse and MCP in Unreal Engine 6 · top-end visuals → Unreal
 
-## Engines
-
-### Godot 4 (aka Godot)
-*Engines: godot · Layer: rendering, scripting, data, editor · AI access: text*
-Free, open-source 2D and 3D engine built from a Godot Scene Tree of nodes, scripted in GDScript: https://docs.godotengine.org/en/stable/getting_started/introduction/index.html
-**Use:** 2D, HD-2D and stylized 3D; projects an AI builds from the files
-**AI view:** the most AI-friendly: scenes (tscn), resources (tres vs res) and scripts are all short, readable text
-**Combos:** Godot 4 Keywords, GDScript, Godot Scene Tree, tscn, tres vs res, TileMapLayer, Godot High-Level Multiplayer, Blender in Game Engines
-
-### HTML5 Web Games (aka Web Games, Browser Games, HTML Games)
-*Engines: web · Layer: rendering, scripting · AI access: text*
-Browser games in HTML and JavaScript, drawn on a Canvas with WebGL or WebGPU: https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API
-**Use:** quick prototypes, game jams, games shared by link
-**AI view:** all text: one HTML file can be the whole game
-**Combos:** Web Keywords, Canvas, WebGL, WebGPU, WebAssembly, Three.js, PixiJS, React, JavaScript
-
-### Unity (aka Unity 6)
-*Engines: unity · Layer: rendering, scripting, editor · AI access: mixed*
-2D and 3D engine with C# scripts, Prefabs and a choice of render pipelines: https://docs.unity3d.com/Manual/index.html
-**Use:** 2D or 3D for PC, mobile and consoles
-**AI view:** mixed: C# is text; scenes and prefabs are long Unity YAML Scenes tied together by meta files; Unity MCP lets an AI work in the editor
-**Settings:** Asset Serialization: Force Text · Visible Meta Files
-**Combos:** Unity 6 Keywords, C#, Prefabs, Unity YAML Scenes, meta files, Unity MCP, URP vs HDRP, Photon, Netcode for GameObjects
-
-### Unreal Engine 5 (aka Unreal, UE5)
-*Engines: unreal · Layer: rendering, lighting, scripting, editor · AI access: binary*
-Epic's 3D engine for the highest visual fidelity, with Nanite and Lumen: https://dev.epicgames.com/documentation/en-us/unreal-engine/
-**Use:** high-end 3D and big worlds
-**AI view:** hard for AI: levels, assets and Blueprints are binary uasset files; only Unreal C++ is text. an experimental MCP plugin (5.8) lets an AI work in the editor; Unreal Engine 6 moves gameplay to Verse
-**Combos:** Unreal Engine 5 Keywords, Nanite, Lumen, Blueprints, Unreal C++, Verse, Unreal Replication, uasset
-
 ## Techniques
 
 ### 2D Draw Order (aka Y-Sort, Sorting Layers, Depth Sorting)
@@ -341,14 +316,12 @@ Epic's 3D engine for the highest visual fidelity, with Nanite and Lumen: https:/
 Which sprite draws in front, useful for top-down and isometric depth: https://docs.godotengine.org/en/stable/classes/class_canvasitem.html
 **Use:** characters walking behind and in front of props
 **In each engine:** Unreal: Translucency Sort Policy: Sort Along Axis · Unity: Sorting Layers, Order in Layer, Sorting Group, Transparency Sort Mode: Custom Axis · Godot: Y Sort Enabled, z_index · Web: PixiJS zIndex with sortableChildren
-**Combos:** Unreal Engine 5 Keywords, Unity 6 Keywords, Godot 4 Keywords, Web Keywords
 
 ### 2D Lighting (aka 2D Lights, Normal-Mapped Sprites)
 *Engines: unreal, unity, godot, web · Layer: lighting*
 Real-time lights and shadows on 2D sprites, useful for mood in 2D and HD-2D: https://docs.godotengine.org/en/stable/tutorials/2d/2d_lights_and_shadows.html
 **Use:** day and night, torches, normal-mapped sprites
 **In each engine:** Unreal: Lit Sprite Material (normal-mapped sprites lit by Lumen) · Unity: 2D Renderer with Light 2D, Shadow Caster 2D and secondary textures (_NormalMap) · Godot: PointLight2D, DirectionalLight2D, LightOccluder2D, CanvasTexture for normal maps, CanvasModulate · Web: PixiJS filters or custom shaders
-**Combos:** Unreal Engine 5 Keywords, Unity 6 Keywords, Godot 4 Keywords, Web Keywords
 
 ### Canvas (aka HTML Canvas, Canvas 2D)
 *Engines: web · Layer: rendering*
@@ -369,14 +342,13 @@ The client moves its own player at once and corrects when the server answers, so
 Projected detail like dirt, cracks and signs on top of surfaces, useful for variety without new textures: https://docs.godotengine.org/en/stable/tutorials/3d/using_decals.html
 **Use:** breaking up repeated surfaces, bullet holes, footprints
 **In each engine:** Unreal: DBuffer Decals · Unity: Decal Renderer Feature · Godot: Decal node · Web: Three.js DecalGeometry
-**Combos:** Unreal Engine 5 Keywords, Unity 6 Keywords, Godot 4 Keywords, Web Keywords
 
 ### Global Illumination (aka GI, Bounce Lighting)
 *Engines: unreal, unity, godot, web · Layer: lighting*
 Bounced light between surfaces, useful for 3D scenes that look grounded: https://docs.godotengine.org/en/stable/tutorials/3d/global_illumination/introduction_to_global_illumination.html
 **Use:** baked for static scenes, real-time for moving light
 **In each engine:** Unreal: Lumen (Lumen Lite in 5.8), baked lightmaps, Volumetric Lightmap · Unity: Surface Cache GI (real-time, 6.7), Adaptive Probe Volumes, Progressive GPU Lightmapper · Godot: SDFGI, VoxelGI, LightmapGI · Web: baked lightmaps and PMREM environment lighting in Three.js
-**Combos:** Lumen, URP vs HDRP, Unreal Engine 5 Keywords, Unity 6 Keywords, Godot 4 Keywords, Web Keywords
+**Combos:** Lumen, URP vs HDRP
 
 ### Godot High-Level Multiplayer (aka Godot Multiplayer, Godot Networking)
 *Engines: godot · Layer: networking*
@@ -397,21 +369,19 @@ Godot's tree of nodes, where scenes are saved branches you instance inside other
 Drawing many copies of a mesh or sprite in few draw calls, useful for grass, crowds, props and bullets: https://docs.godotengine.org/en/stable/tutorials/performance/using_multimesh.html
 **Use:** anything repeated hundreds or thousands of times
 **In each engine:** Unreal: Nanite, Instanced Static Mesh / HISM · Unity: SRP Batcher, GPU Resident Drawer, BatchRendererGroup · Godot: MultiMeshInstance3D / MultiMeshInstance2D · Web: Three.js InstancedMesh, mergeGeometries, drei Instances; PixiJS ParticleContainer
-**Combos:** Unreal Engine 5 Keywords, Unity 6 Keywords, Godot 4 Keywords, Web Keywords
 
 ### Graphics APIs (aka RHI, Rendering Backend)
 *Engines: unreal, unity, godot, web · Layer: rendering, build*
 The GPU API underneath each engine, useful for knowing what runs where: https://docs.godotengine.org/en/stable/tutorials/rendering/renderers.html
 **Use:** choosing platforms and renderers
 **In each engine:** Unreal: RHI over DirectX 12, Vulkan, Metal · Unity: DirectX 11/12, Vulkan, Metal, WebGL 2 and WebGPU for web · Godot: RenderingDevice (Vulkan, Direct3D 12, Metal) for Forward+ and Mobile, OpenGL / WebGL 2 for Compatibility · Web: WebGL, WebGPU
-**Combos:** Unreal Engine 5 Keywords, Unity 6 Keywords, Godot 4 Keywords, Web Keywords
 
 ### Import Collision Shapes (aka Collision Prefixes, UCX)
 *Engines: unreal, unity, godot, web · Layer: physics, build*
 Marking collision meshes in the model file so the engine builds collision on import: https://docs.godotengine.org/en/stable/tutorials/assets_pipeline/importing_3d_scenes/node_type_customization.html
 **Use:** levels and props modelled in Blender
 **In each engine:** Unreal: name prefixes UCX_ (convex), UBX_ (box), USP_ (sphere) · Godot: name suffixes like -col and -colonly · Unity: Generate Colliders on import or a Mesh Collider · Web: build colliders in Rapier or use three-mesh-bvh
-**Combos:** Blender in Game Engines, Blender Keywords, Unreal Engine 5 Keywords, Unity 6 Keywords, Godot 4 Keywords, Web Keywords
+**Combos:** Blender in Game Engines
 
 ### Listen Server vs Dedicated Server (aka Listen Server, Dedicated Server, Player-Hosted Server, Host Mode)
 *Engines: any · Layer: networking*
@@ -425,7 +395,6 @@ Listen server: one player's game hosts. Dedicated server: a separate headless pr
 Simpler meshes at distance (LOD) and merged proxies for far groups (HLOD), useful for big views: https://docs.godotengine.org/en/stable/tutorials/3d/visibility_ranges.html
 **Use:** open areas and long sight lines
 **In each engine:** Unreal: Nanite (no LODs needed) and HLOD · Unity: LOD Group · Godot: automatic mesh LOD + Visibility Ranges (HLOD) · Web: THREE.LOD
-**Combos:** Unreal Engine 5 Keywords, Unity 6 Keywords, Godot 4 Keywords, Web Keywords
 
 ### Lumen (aka Lumen GI)
 *Engines: unreal · Layer: lighting*
@@ -453,21 +422,18 @@ Unity's own multiplayer package, server-authoritative by default: https://docs.u
 Surface detail baked into a texture, useful for high-poly look on low-poly meshes: https://docs.godotengine.org/en/stable/tutorials/3d/standard_material_3d.html
 **Use:** bake from high to low poly in Blender with MikkTSpace tangents so all engines shade it the same
 **In each engine:** Unreal: DirectX-style (green channel down) · Unity, Godot, Blender, glTF and Three.js: OpenGL-style (green up); flip the green channel when moving maps to or from Unreal
-**Combos:** Blender Keywords, Unreal Engine 5 Keywords, Unity 6 Keywords, Godot 4 Keywords, Web Keywords
 
 ### Occlusion Culling (aka Culling)
 *Engines: unreal, unity, godot, web · Layer: rendering*
 Skipping objects hidden behind others, useful for dense levels and cities: https://docs.godotengine.org/en/stable/tutorials/3d/occlusion_culling.html
 **Use:** indoor levels and towns with lots of blocking walls
 **In each engine:** Unreal: on by default, with Nanite's own culling · Unity: GPU Occlusion Culling (with GPU Resident Drawer) · Godot: OccluderInstance3D (baked occluders) · Web: frustum culling only, unless you add your own
-**Combos:** Unreal Engine 5 Keywords, Unity 6 Keywords, Godot 4 Keywords, Web Keywords
 
 ### ORM Channel Packing (aka ORM, Channel Packing)
 *Engines: unreal, unity, godot, web, any · Layer: art, rendering*
 Packing AO, roughness and metallic into one texture's channels, useful for fewer texture reads and cross-engine assets: https://docs.godotengine.org/en/stable/tutorials/3d/standard_material_3d.html
 **Use:** PBR materials exported from Blender or a texturing app
 **In each engine:** Unreal: ORM (R = AO, G = Roughness, B = Metallic) · Godot: ORMMaterial3D, same layout · Web/glTF: occlusion R, roughness G, metallic B · Unity URP: different, Metallic map with R = Metallic and A = Smoothness (1 minus roughness), AO as its own map · Blender: save packed maps as linear, albedo as sRGB
-**Combos:** Unreal Engine 5 Keywords, Unity 6 Keywords, Godot 4 Keywords, Web Keywords
 
 ### Photon (aka Photon Fusion, PUN, Photon Quantum)
 *Engines: unity · Layer: networking*
@@ -481,14 +447,12 @@ Hosted multiplayer for Unity: Fusion (with prediction), PUN 2 and Quantum: https
 Which physics engine each stack uses, useful for knowing what behaves the same where: https://docs.godotengine.org/en/stable/tutorials/physics/using_jolt_physics.html
 **Use:** picking settings and knowing what's deterministic
 **In each engine:** Unreal: Chaos · Unity: PhysX (3D), Box2D (2D) · Godot: Jolt (default 3D since 4.6), Godot Physics 2D · Web: Rapier (WebAssembly, deterministic option)
-**Combos:** Unreal Engine 5 Keywords, Unity 6 Keywords, Godot 4 Keywords, Web Keywords
 
 ### Pixel Art Setup (aka Pixel Perfect, Nearest Filtering)
 *Engines: unreal, unity, godot, web · Layer: rendering, art*
 The settings that keep pixel art crisp and steady, useful for 2D and HD-2D games: https://docs.godotengine.org/en/stable/tutorials/rendering/multiple_resolutions.html
 **Use:** any game with pixel-art sprites or textures
 **In each engine:** Unreal: nearest texture filtering, PPU (pixels per unit), OrthoWidth · Unity: Pixel Perfect Camera, Point filter mode · Godot: Texture Filter Nearest, Snap 2D Transforms to Pixel, viewport stretch mode · Web: PixiJS scaleMode 'nearest' + roundPixels; Canvas imageSmoothingEnabled = false
-**Combos:** Unreal Engine 5 Keywords, Unity 6 Keywords, Godot 4 Keywords, Web Keywords
 
 ### PixiJS (aka Pixi, Pixi.js)
 *Engines: web · Layer: rendering*
@@ -524,21 +488,18 @@ How each engine writes custom shaders, in nodes or code: https://docs.godotengin
 **Use:** custom looks, effects and post-processing
 **In each engine:** Unreal: Material Editor nodes, Substrate, HLSL in Custom nodes · Unity: Shader Graph, HLSL · Godot: .gdshader (GLSL-like text) or VisualShader · Web: GLSL, WGSL, TSL (Three.js) · Blender: shader nodes, MaterialX for interchange
 **AI view:** text shaders (Godot .gdshader, HLSL, GLSL, WGSL, TSL) are easy for an AI; node graphs in Unreal's Material Editor are not
-**Combos:** Blender Keywords, Unreal Engine 5 Keywords, Unity 6 Keywords, Godot 4 Keywords, Web Keywords
 
 ### Shadow Maps (aka Shadows, VSM, Cascaded Shadow Maps)
 *Engines: unreal, unity, godot, web · Layer: lighting*
 How each engine draws real-time shadows, useful for picking shadow settings per platform: https://docs.godotengine.org/en/stable/tutorials/3d/lights_and_shadows.html
 **Use:** any lit 3D scene; tune resolution and cascades for the camera distance
 **In each engine:** Unreal: Virtual Shadow Maps (VSM), ray-traced shadows · Unity: shadow atlas up to 8192, directional cascades 1 to 4, soft shadows (PCF), Shadowmask for mixed lighting · Godot: DirectionalLight3D PSSM 4 splits, soft shadows (PCSS-style), AreaLight3D soft shadows (4.7) · Web: Three.js shadow maps on lights (PCF soft)
-**Combos:** Unreal Engine 5 Keywords, Unity 6 Keywords, Godot 4 Keywords, Web Keywords
 
 ### Sprite Animation (aka Flipbook, 2D Animation)
 *Engines: unreal, unity, godot, web · Layer: animation*
 Frame-by-frame and skeletal 2D animation, useful for characters and effects: https://docs.godotengine.org/en/stable/tutorials/2d/2d_sprite_animation.html
 **Use:** 2D characters, NPCs, VFX
 **In each engine:** Unreal: PaperFlipbook, PaperZD state machines · Unity: Animator + 2D Animation (Sprite Skin, PSD Importer) · Godot: AnimatedSprite2D + SpriteFrames, AnimationPlayer, Skeleton2D · Web: PixiJS AnimatedSprite, Spine · drawing: Blender Grease Pencil
-**Combos:** Blender Keywords, Unreal Engine 5 Keywords, Unity 6 Keywords, Godot 4 Keywords, Web Keywords
 
 ### Three.js (aka ThreeJS, three)
 *Engines: web · Layer: rendering*
@@ -559,14 +520,13 @@ Godot's 2D tile grid node, useful for tilemaps and 2D or HD-2D games: https://do
 Turning HDR scene light into screen colors, useful for keeping the look the same across engines: https://docs.godotengine.org/en/stable/tutorials/3d/environment_and_post_processing.html
 **Use:** pick one curve early and use it in look-dev and in the engine
 **In each engine:** Unreal: filmic tonemapper (ACES-based) · Unity URP: Neutral or ACES · Godot: ACES or AgX in WorldEnvironment (glow blends before tonemapping since 4.6) · Web: Three.js ACESFilmicToneMapping, AgXToneMapping · Blender: AgX view transform
-**Combos:** Unreal Engine 5 Keywords, Unity 6 Keywords, Godot 4 Keywords, Web Keywords
 
 ### Unit Scale (aka Scale, Units)
 *Engines: unreal, unity, godot, web, any · Layer: build, art*
 How big one unit is in each engine, useful for models that import at the right size: https://docs.godotengine.org/en/stable/tutorials/3d/introduction_to_3d.html
 **Use:** set it once in Blender and every export lands at the right size
 **In each engine:** Unreal: 1 unit = 1 cm · Unity: 1 unit = 1 m · Godot: 1 unit = 1 m · glTF and Three.js: 1 m · Blender: work in meters and apply transforms (scale 1, rotation 0) before export
-**Combos:** Blender in Game Engines, Blender Keywords, Unreal Engine 5 Keywords, Unity 6 Keywords, Godot 4 Keywords, Web Keywords
+**Combos:** Blender in Game Engines
 
 ### Unity MCP (aka Unity AI MCP)
 *Engines: unity · Layer: ai-tooling, editor*
@@ -587,7 +547,6 @@ Unreal's built-in server-authoritative networking: replicated actors, properties
 Temporal upscalers and AA, useful for rendering at lower resolution and keeping edges smooth: https://docs.godotengine.org/en/stable/tutorials/3d/3d_antialiasing.html
 **Use:** every 3D game that needs speed on mid-range GPUs
 **In each engine:** Unreal: TSR (Temporal Super Resolution) · Unity: STP (Spatial-Temporal Post-processing) · Godot: TAA + FSR 2.2 · Web: browser MSAA, cap the pixel ratio (dpr 1 to 2)
-**Combos:** Unreal Engine 5 Keywords, Unity 6 Keywords, Godot 4 Keywords, Web Keywords
 
 ### URP vs HDRP (aka URP, HDRP, Render Pipeline)
 *Engines: unity · Layer: rendering*
@@ -601,7 +560,6 @@ Unity's two render pipelines: URP for every platform, HDRP for high-end visuals:
 Fog that light scatters through, useful for mood, light shafts and depth: https://docs.godotengine.org/en/stable/tutorials/3d/volumetric_fog.html
 **Use:** atmosphere, god rays, hiding distance
 **In each engine:** Unreal: Exponential Height Fog with volumetric fog, Local Fog Volumes, Volumetric Cloud · Unity: HDRP volumetric fog; URP needs a renderer feature or asset · Godot: VolumetricFog + FogVolume · Web: Three.js Fog / FogExp2 (not volumetric)
-**Combos:** Unreal Engine 5 Keywords, Unity 6 Keywords, Godot 4 Keywords, Web Keywords
 
 ### WebAssembly (aka WASM)
 *Engines: web · Layer: build*
@@ -629,7 +587,6 @@ The newer browser GPU API with compute shaders: https://developer.mozilla.org/en
 Loading and unloading parts of a big world as the player moves, useful for open worlds: https://dev.epicgames.com/documentation/en-us/unreal-engine/world-partition-in-unreal-engine
 **Use:** worlds too big to keep in memory at once
 **In each engine:** Unreal: World Partition + One File Per Actor, HLOD · Unity: additive scenes, Addressables, APV Disk Streaming for lighting · Godot: no built-in system; load scenes in the background with ResourceLoader · Web: lazy-load .glb chunks
-**Combos:** Unreal Engine 5 Keywords, Unity 6 Keywords, Godot 4 Keywords, Web Keywords
 
 ## Languages
 
@@ -640,7 +597,7 @@ Unreal's node-based visual scripting: https://dev.epicgames.com/documentation/en
 **AI view:** the worst format for AI: stored inside binary uasset files, so it can't be read or edited from the files. Being replaced by Verse in Unreal Engine 6
 **Combos:** Unreal Engine 5, uasset, Verse
 
-### C# (aka CSharp, C Sharp)
+### C# (aka C Sharp)
 *Engines: unity, godot · Layer: scripting · AI access: text*
 Unity's scripting language, also in Godot's .NET build: https://docs.unity3d.com/Manual/ScriptingSection.html · Godot: https://docs.godotengine.org/en/stable/tutorials/scripting/c_sharp/index.html
 **Use:** Unity gameplay code; Godot projects that want C#
@@ -723,13 +680,54 @@ How each engine takes models from Blender: Godot https://docs.godotengine.org/en
 
 ## Tools
 
-### Blender (aka bpy)
+### Blender (aka bpy, Blender 5.2)
 *Engines: any · Layer: art, animation · AI access: mixed*
-Free 3D app for modelling, rigging and animation, scriptable with Python (bpy): https://docs.blender.org/api/current/index.html
-**Use:** 3D models and animation for any engine
+Free 3D app for modelling, rigging and animation, scriptable with Python (bpy); this page covers Blender 5.2 LTS: https://docs.blender.org/api/current/index.html
+**Use:** 3D models, animation and 2D Grease Pencil art for any engine
 **AI view:** .blend is binary, but an AI can build and change models with bpy scripts, also headless (`blender --background --python script.py`)
-**In each engine:** see Blender in Game Engines
-**Combos:** Blender Keywords, Blender in Game Engines, Cascadeur
+
+#### Into a game engine
+- Blender in Game Engines: Godot and Unity import .blend; Unreal needs FBX, glTF or USD
+- **glTF 2.0 / FBX / OpenUSD**: export formats
+- Applied transforms: work in meters, scale 1, rotation 0 before export
+- Collision meshes: named by each engine's prefix or suffix rules
+- **Max 4 bone influences per vertex**: the GPU skinning limit in many engines
+
+#### Modelling
+- **Quad topology**: subdivision-ready, no n-gons, clean edge loops
+- **Watertight manifold mesh**: no holes or flipped normals
+- **Weighted Normals / Bevel Weights**: hard-surface shading without a high-poly model
+- **Geometry Nodes**: procedural scatter, cables, modular assembly
+- **UDIM tiles**: multi-tile UVs for hero assets
+
+#### Textures and baking
+- MikkTSpace tangent space: normal maps that match across engines
+- **High-to-low poly cage bake**: clean normal and AO bakes
+- ORM packing: albedo and emissive as sRGB; roughness, metal, AO and normal as linear
+- **16-bit PNG / OpenEXR**: banding-free height, displacement and normals
+- Shader nodes · MaterialX: materials, with MaterialX for engine-agnostic graphs
+- **Cycles / EEVEE**: path-traced and real-time renderers
+- AgX view transform: Blender's default tone mapping
+
+#### Rigging and animation
+- **T-pose / A-pose bind pose**: rest pose for rigs
+- **ARKit 52 shape keys**: face blendshapes
+- **VAT (Vertex Animation Textures)**: baked cloth, fluid and destruction
+- Cascadeur: physics-aware character animation, alongside Blender
+
+#### 2D (Grease Pencil 3)
+- Grease Pencil 3: stroke and fill drawing in 3D space
+- **Delaunay fill solver**: fills without gaps (5.2)
+- **Bézier / NURBS / Catmull-Rom curves**: curve stroke types (5.2)
+- **Dots and squares material rendering** (5.2)
+- **Textured brushes**
+- **Line Art modifier**: 3D silhouettes and creases as ink lines
+- **Modifier stack**: Time Offset, Thickness, Noise, Build, Opacity
+- **Layers and layer groups**: with holdout and self-overlap control
+- **Drawing planes in 3D**: 2D layers with camera parallax
+- **Onion skinning + stroke interpolation**: in-betweens
+- **Lights and world lighting on strokes**
+- **SVG / PDF import and export**: vector interchange
 
 ### Cascadeur (aka Cascadeur Animation)
 *Engines: any · Layer: animation*

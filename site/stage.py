@@ -57,6 +57,12 @@ def main():
                                                          if a and not re.search(r'[*?:"<>|/\\#]', a)) + "]", text)
         if fixed != text:
             note.write_text(fixed, encoding="utf8")
+    # Quartz can't parse a # in a wikilink's label ([[CSharp|C#]]): write those as Markdown links, which it resolves the same way.
+    for note in content.rglob("*.md"):
+        text = note.read_text(encoding="utf8")
+        fixed = re.sub(r"\[\[([^\]|#]+)\|([^\]]*#[^\]]*)\]\]", lambda m: f"[{m.group(2)}]({m.group(1).strip().replace(' ', '%20')})", text)
+        if fixed != text:
+            note.write_text(fixed, encoding="utf8")
     # Quartz doesn't show properties, so show each note's combos as links at the end of the page.
     for note in content.rglob("*.md"):
         text = note.read_text(encoding="utf8")

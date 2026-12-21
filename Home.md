@@ -4,6 +4,14 @@ A vocabulary of game tech stacks for AIs that build games: engines, languages, n
 
 Sibling of the [Oolong AI Level Design Bible](https://github.com/OolongStudios/oolong-ai-level-design-bible), built the same way.
 
+## Start here
+
+- **Engines:** [[Godot 4]] · [[Unity]] · [[Unreal Engine 5]] · [[HTML5 Web Games]]
+- **Tools:** [[Blender]] · [[Cascadeur]]
+- **Recipes:** [[Pick an Engine for an AI-Built Game]] · [[HD-2D Game]] · [[Open World 3D]] · [[Online Co-op for 2 to 16 Players]]
+
+Each engine page lists every feature of that engine by topic, and links each one to the page that explains it across engines.
+
 ## Online
 
 - Website: https://oolongstudios.github.io/oolong-ai-game-design-tech-stack-bible/
@@ -28,25 +36,24 @@ Build <what> for my game:
 
 | Folder | Holds |
 |---|---|
-| `Keywords/` | Keyword sheets: every named feature and setting of one engine or tool, each with a few words on what it is |
-| `Engines/` | Engines and ways of making games, with how AI-readable each one is |
+| `Engines/` | One page per engine: what it is, how AI-readable it is, then every feature by topic, each linked to its page |
 | `Techniques/` | Named technologies and keywords for a job, with how each engine does it |
 | `Languages/` | Programming and visual scripting languages |
 | `File Formats/` | What engines save their work in, and whether an AI can read it |
 | `Pipelines/` | How work moves between tools: import, export, build |
-| `Tools/` | Apps outside the engine: Blender, Cascadeur |
+| `Tools/` | Apps outside the engine: Blender, Cascadeur (big ones laid out like engine pages) |
 | `Game Examples/` | Shipped games and their stacks |
 | `References/` | Official docs and roadmaps |
 | `Recipes/` | Tested combos for a job |
 | `Utilities/` | Small ready-made tools. One note per tool plus a folder of its files |
-| `_Templates/` | The blank note template |
+| `_Templates/` | Blank templates: `Note.md` for most notes, `Engine.md` for engine pages |
 | `tools/` | The build script (hidden in Obsidian) |
 
 ## Every note
 
 ```markdown
 ---
-type: keywords | engine | technique | language | file-format | pipeline | tool | game-example | reference | recipe | utility
+type: engine | technique | language | file-format | pipeline | tool | game-example | reference | recipe | utility
 engines: [values from Tags]
 layer: [values from Tags]
 ai-access: text | mixed | binary   # needed on engine, language, file-format
@@ -64,6 +71,20 @@ What it is and what it's useful for, in one line: https://link-to-the-official-d
 - Every note except recipes links its official docs (Godot docs, Unity manual, Unreal docs, MDN and so on).
 - Name it the way people actually say it.
 - `engines`, `layer` and `ai-access` values must be listed in [[Tags]].
+- Name a note after its file. When a name can't be a file name, add `title:` (`Languages/CSharp.md` has `title: C#`) and link it as `[[CSharp|C#]]`.
+
+## Engine pages
+
+An engine page is the hub for that engine. After the four lines above (definition, Use, AI view, Settings) come `##` sections by topic: code and project files, rendering, lighting, materials, 2D, physics, multiplayer, AI tooling, docs. Each section is a list of the engine's own feature names, one per line:
+
+```markdown
+- [[Global Illumination|Surface Cache GI]]: real-time indirect diffuse, no baking (6.7)
+- **Light Cookies**: projected, colored light masks
+```
+
+- When a bible page explains the feature, the feature name links to it (shown as the engine's own name). Otherwise it is in bold.
+- Engine pages have no `combos`: the sections are the links. Technique pages link back through their **In each engine:** line.
+- Start from `_Templates/Engine.md`.
 
 ## Building what the AI reads
 
