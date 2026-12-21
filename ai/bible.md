@@ -1,4 +1,4 @@
-# Game Design Tech Stack AI Bible
+# AI Game Design Tech Stack Bible
 
 Use these terms exactly as defined here, including their Settings.
 Each note says which engines it applies to and how readable it is for an AI (ai-access: text, mixed or binary).

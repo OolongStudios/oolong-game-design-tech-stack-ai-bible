@@ -2,20 +2,20 @@ import { QuartzConfig } from "./quartz/cfg"
 import * as Plugin from "./quartz/plugins"
 
 /**
- * Quartz 4 configuration for the Oolong Game Design Tech Stack AI Bible.
+ * Quartz 4 configuration for the Oolong AI Game Design Tech Stack Bible.
  * The publish workflow copies this over the default config of the pinned Quartz version.
  *
  * See https://quartz.jzhao.xyz/configuration for more information.
  */
 const config: QuartzConfig = {
   configuration: {
-    pageTitle: "Oolong Game Design Tech Stack AI Bible",
+    pageTitle: "Oolong AI Game Design Tech Stack Bible",
     pageTitleSuffix: "",
     enableSPA: true,
     enablePopovers: true,
     analytics: null,
     locale: "en-US",
-    baseUrl: "oolongstudios.github.io/oolong-game-design-tech-stack-ai-bible",
+    baseUrl: "oolongstudios.github.io/oolong-ai-game-design-tech-stack-bible",
     ignorePatterns: [".obsidian", "_Templates", "tools", "site", "*.base"],
     defaultDateType: "modified",
     theme: {

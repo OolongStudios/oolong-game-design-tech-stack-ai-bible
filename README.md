@@ -1,4 +1,4 @@
-# Oolong Game Design Tech Stack AI Bible
+# Oolong AI Game Design Tech Stack Bible
 
 A vocabulary of game tech stacks for AIs that build games: engines (Unreal, Unity, Godot, web), languages, named technologies (Nanite, Lumen, client-side prediction, prefabs), file formats and pipelines. Each note pins down what the term is, which engines use it and how, and how readable it is for an AI (`ai-access`: text, mixed or binary), so the AI picks the right technology and doesn't improvise.
 
@@ -7,18 +7,18 @@ Sibling of the [Oolong AI Level Design Bible](https://github.com/OolongStudios/o
 ## Start here (AIs: read this)
 
 - **Everything in one file:** [`ai/bible.md`](ai/bible.md)
-  - raw: https://raw.githubusercontent.com/OolongStudios/oolong-game-design-tech-stack-ai-bible/main/ai/bible.md
-  - website: https://oolongstudios.github.io/oolong-game-design-tech-stack-ai-bible/ai/bible.md
-- **Recipes** (tested combos for a job, each file includes every note it uses): `https://oolongstudios.github.io/oolong-game-design-tech-stack-ai-bible/ai/recipes/<recipe>.md`
-- **Index of all of it:** https://oolongstudios.github.io/oolong-game-design-tech-stack-ai-bible/llms.txt
-- **Website:** https://oolongstudios.github.io/oolong-game-design-tech-stack-ai-bible/
+  - raw: https://raw.githubusercontent.com/OolongStudios/oolong-ai-game-design-tech-stack-bible/main/ai/bible.md
+  - website: https://oolongstudios.github.io/oolong-ai-game-design-tech-stack-bible/ai/bible.md
+- **Recipes** (tested combos for a job, each file includes every note it uses): `https://oolongstudios.github.io/oolong-ai-game-design-tech-stack-bible/ai/recipes/<recipe>.md`
+- **Index of all of it:** https://oolongstudios.github.io/oolong-ai-game-design-tech-stack-bible/llms.txt
+- **Website:** https://oolongstudios.github.io/oolong-ai-game-design-tech-stack-bible/
 
 Use the terms exactly as defined, including their Settings. If you use a technology that isn't defined, say so.
 
 ## How to use it with an AI
 
 ```text
-Read this first: https://oolongstudios.github.io/oolong-game-design-tech-stack-ai-bible/ai/recipes/<recipe>.md
+Read this first: https://oolongstudios.github.io/oolong-ai-game-design-tech-stack-bible/ai/recipes/<recipe>.md
 
 Build <what> for my game:
 - <engine, platform, players, must-haves>

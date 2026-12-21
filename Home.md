@@ -1,4 +1,4 @@
-# Game Design Tech Stack AI Bible
+# AI Game Design Tech Stack Bible
 
 A vocabulary of game tech stacks for AIs that build games: engines, languages, named technologies (Nanite, Lumen, client-side prediction, prefabs), file formats and pipelines. The AI already knows most of these terms. Each note pins down what the term is, which engines use it and how, and how readable it is for an AI, so the AI picks the right technology for the job and doesn't improvise.
 
@@ -6,10 +6,10 @@ Sibling of the [Oolong AI Level Design Bible](https://github.com/OolongStudios/o
 
 ## Online
 
-- Website: https://oolongstudios.github.io/oolong-game-design-tech-stack-ai-bible/
-- Source on GitHub: [OolongStudios/oolong-game-design-tech-stack-ai-bible](https://github.com/OolongStudios/oolong-game-design-tech-stack-ai-bible)
+- Website: https://oolongstudios.github.io/oolong-ai-game-design-tech-stack-bible/
+- Source on GitHub: [OolongStudios/oolong-ai-game-design-tech-stack-bible](https://github.com/OolongStudios/oolong-ai-game-design-tech-stack-bible)
 - For AIs: `…/ai/bible.md` (everything), `…/ai/recipes/<recipe>.md` (one recipe plus its notes), `…/llms.txt` (index of both)
-- Raw from GitHub: https://raw.githubusercontent.com/OolongStudios/oolong-game-design-tech-stack-ai-bible/main/ai/bible.md
+- Raw from GitHub: https://raw.githubusercontent.com/OolongStudios/oolong-ai-game-design-tech-stack-bible/main/ai/bible.md
 
 Every push to `main` rebuilds and republishes both automatically (`.github/workflows/publish.yml`, website settings in `site/`).
 
@@ -18,7 +18,7 @@ Every push to `main` rebuilds and republishes both automatically (`.github/workf
 Give it a **recipe**. The build turns each recipe into one file that also contains every note the recipe uses. For jobs no recipe covers yet, give it `bible.md` (every note in one file).
 
 ```text
-Read this first: https://oolongstudios.github.io/oolong-game-design-tech-stack-ai-bible/ai/recipes/<recipe>.md
+Read this first: https://oolongstudios.github.io/oolong-ai-game-design-tech-stack-bible/ai/recipes/<recipe>.md
 
 Build <what> for my game:
 - <engine, platform, players, must-haves>
@@ -70,7 +70,7 @@ What it is and what it's useful for, in one line: https://link-to-the-official-d
 python tools/build.py
 ```
 
-This checks every note (type, folder, tags, required lines, docs link), then rebuilds `oolong-game-design-tech-stack-ai-bible_build` next to the vault:
+This checks every note (type, folder, tags, required lines, docs link), then rebuilds `oolong-ai-game-design-tech-stack-bible_build` next to the vault:
 
 - `Recipes/<recipe>.md`: the recipe plus the full text of every note it uses
 - `bible.md`: every note in one file

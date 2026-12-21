@@ -1,5 +1,5 @@
 # Publishes the tech stack bible on every push to main:
-#   website (Quartz)  https://oolongstudios.github.io/oolong-game-design-tech-stack-ai-bible/
+#   website (Quartz)  https://oolongstudios.github.io/oolong-ai-game-design-tech-stack-bible/
 #   AI files          .../ai/bible.md, .../ai/recipes/<recipe>.md, .../llms.txt
 # and commits a rebuilt ai/bible.md back to main if the push changed notes without it.
 name: Publish
@@ -20,7 +20,7 @@ concurrency:
 
 env:
   QUARTZ_REF: d25a6eabf96751ffca56f8a8139272def7a65041   # Quartz v4.5.2 (site/quartz.config.ts matches this version)
-  SITE_URL: https://oolongstudios.github.io/oolong-game-design-tech-stack-ai-bible
+  SITE_URL: https://oolongstudios.github.io/oolong-ai-game-design-tech-stack-bible
 
 jobs:
   build:

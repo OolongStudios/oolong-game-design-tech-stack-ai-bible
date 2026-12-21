@@ -4,7 +4,7 @@
 
   <content_dir>  a copy of the notes for Quartz, with Home.md as the front page (index.md)
   <ai_dir>       the AI files: bible.md, recipes/<recipe>.md, utilities/<tool>/, and llms.txt (an index of them)
-  <site_url>     e.g. https://oolongstudios.github.io/oolong-game-design-tech-stack-ai-bible
+  <site_url>     e.g. https://oolongstudios.github.io/oolong-ai-game-design-tech-stack-bible
 
 Runs tools/build.py first, so a broken note stops the publish.
 """
@@ -16,8 +16,8 @@ import unicodedata
 from pathlib import Path
 
 VAULT = Path(__file__).resolve().parent.parent
-TITLE = "Oolong Game Design Tech Stack AI Bible"
-REPO = "https://github.com/OolongStudios/oolong-game-design-tech-stack-ai-bible"
+TITLE = "Oolong AI Game Design Tech Stack Bible"
+REPO = "https://github.com/OolongStudios/oolong-ai-game-design-tech-stack-bible"
 SKIP = {".git", ".github", ".obsidian", "_Templates", "tools", "site", "ai", "README.md"}   # ai/ = committed bible.md, README.md = the GitHub front page
 
 

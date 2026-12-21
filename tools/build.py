@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT.parent / (ROOT.name + "_build")   # outside the vault, never edited by hand
 REPO_COPY = ROOT / "ai" / "bible.md"          # committed copy of bible.md, never edited by hand
-TITLE = "Game Design Tech Stack AI Bible"
+TITLE = "AI Game Design Tech Stack Bible"
 
 # folder, type, section title (bible.md lists types in this order)
 TYPES = [
