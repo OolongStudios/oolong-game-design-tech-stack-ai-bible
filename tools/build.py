@@ -19,6 +19,7 @@ TITLE = "AI Game Design Tech Stack Bible"
 
 # folder, type, section title (bible.md lists types in this order)
 TYPES = [
+    ("Keywords", "keywords", "Keyword Sheets"),
     ("Recipes", "recipe", "Recipes"),
     ("Engines", "engine", "Engines"),
     ("Techniques", "technique", "Techniques"),
@@ -36,7 +37,7 @@ TYPE_TITLE = {t: title for _, t, title in TYPES}
 NEEDS_SETTINGS = {"recipe", "utility"}
 NEEDS_AI_VIEW = {"engine", "language", "file-format", "tool"}
 NEEDS_AI_ACCESS = {"engine", "language", "file-format"}
-NEEDS_LINK = {"engine", "technique", "language", "file-format", "pipeline", "tool", "game-example", "reference", "utility"}   # every note but recipes links its docs
+NEEDS_LINK = {"keywords", "engine", "technique", "language", "file-format", "pipeline", "tool", "game-example", "reference", "utility"}   # every note but recipes links its docs
 LIST_PROPS = ("engines", "layer")   # required, values from Tags.md
 
 

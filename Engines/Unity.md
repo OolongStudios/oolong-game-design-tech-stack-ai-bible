@@ -4,7 +4,7 @@ engines: [unity]
 layer: [rendering, scripting, editor]
 ai-access: mixed
 aliases: [Unity 6]
-combos: ["[[C#]]", "[[Prefabs]]", "[[Unity YAML Scenes]]", "[[meta files]]", "[[Unity MCP]]", "[[URP vs HDRP]]", "[[Photon]]", "[[Netcode for GameObjects]]"]
+combos: ["[[Unity 6 Keywords]]", "[[C#]]", "[[Prefabs]]", "[[Unity YAML Scenes]]", "[[meta files]]", "[[Unity MCP]]", "[[URP vs HDRP]]", "[[Photon]]", "[[Netcode for GameObjects]]"]
 ---
 2D and 3D engine with [[C#]] scripts, [[Prefabs]] and a choice of render pipelines: https://docs.unity3d.com/Manual/index.html
 **Use:** 2D or 3D for PC, mobile and consoles

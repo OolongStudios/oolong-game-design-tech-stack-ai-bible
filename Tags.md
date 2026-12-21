@@ -6,6 +6,7 @@ The allowed values for each property. To add one, add a row here, then use it in
 
 | Value | Meaning |
 |---|---|
+| `keywords` | A keyword sheet for one engine or tool: its named features and settings, each with a few words on what it is |
 | `engine` | A game engine or way of making games: Unreal, Unity, Godot, web games |
 | `technique` | A named technology or keyword for a job: Nanite, Lumen, client-side prediction, prefabs |
 | `language` | A programming or scripting language, visual scripting included |

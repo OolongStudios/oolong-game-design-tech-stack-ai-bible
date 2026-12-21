@@ -28,6 +28,7 @@ Build <what> for my game:
 
 | Folder | Holds |
 |---|---|
+| `Keywords/` | Keyword sheets: every named feature and setting of one engine or tool, each with a few words on what it is |
 | `Engines/` | Engines and ways of making games, with how AI-readable each one is |
 | `Techniques/` | Named technologies and keywords for a job, with how each engine does it |
 | `Languages/` | Programming and visual scripting languages |
@@ -45,7 +46,7 @@ Build <what> for my game:
 
 ```markdown
 ---
-type: engine | technique | language | file-format | pipeline | tool | game-example | reference | recipe | utility
+type: keywords | engine | technique | language | file-format | pipeline | tool | game-example | reference | recipe | utility
 engines: [values from Tags]
 layer: [values from Tags]
 ai-access: text | mixed | binary   # needed on engine, language, file-format
