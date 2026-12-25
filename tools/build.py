@@ -127,6 +127,8 @@ def main():
                 errors.append(f"{rel}: first line must be the one-line definition")
             if note["type"] in NEEDS_LINK and not re.search(r"https?://", note["body"]):
                 errors.append(f"{rel}: {note['type']} notes need a link to the official docs (https://...)")
+            if "[[" in re.sub(r"`[^`\n]*`", "", plain(note["body"])):
+                errors.append(f"{rel}: a [[link]] the build can't read (its label has a ] in it), so it would leak into bible.md")
             if note["type"] == "utility":
                 tool = path.parent / path.stem
                 if not tool.is_dir() or not any(f.is_file() for f in tool.rglob("*")):

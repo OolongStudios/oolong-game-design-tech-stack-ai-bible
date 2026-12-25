@@ -17,12 +17,15 @@ Free, open-source 2D and 3D engine built from a tree of nodes, scripted in GDScr
 - Godot Scene Tree: everything is a tree of nodes; scenes instance other scenes
 - tscn: scenes saved as short text
 - tres vs res: resources as text (.tres) or binary (.res)
+- Data in Resource Files: prices, speeds and settings in .tres, one file per item
 - 1 unit = 1 m: ArrayMesh and glTF 2.0
 - .blend import: needs Blender's path in Editor Settings
 
 #### Renderer and performance
 - **Forward+ / Mobile / Compatibility**: the three renderers; Forward+ is clustered forward for desktop, with hundreds of dynamic lights
 - RenderingDevice: Vulkan, Direct3D 12 and Metal with SPIR-V shaders; OpenGL / WebGL 2 for Compatibility
+- GPU vs CPU Work: which side is slow, and what to run where
+- Performance Budget: a speed cap per part, checked by a benchmark
 - **HDR output**: HDR display output (4.7)
 - **Compositor + CompositorEffect**: custom render passes and compute
 - MultiMeshInstance3D: GPU instancing
@@ -54,6 +57,7 @@ Free, open-source 2D and 3D engine built from a tree of nodes, scripted in GDScr
 - Sprite2D / AnimatedSprite2D: with SpriteFrames, AnimationPlayer and Skeleton2D
 - **Polygon2D / Line2D / MultiMeshInstance2D**: vector and instanced 2D
 - **canvas_item shaders**: custom 2D shaders
+- _draw() with cached meshes: several times faster than draw_circle and draw_arc
 - PointLight2D · DirectionalLight2D · LightOccluder2D: 2D lights and shadow casters; CanvasTexture for normal maps
 - **CanvasGroup**: children blend as one when they overlap
 - **CanvasModulate**: global 2D tint, for day and night
@@ -71,8 +75,12 @@ Free, open-source 2D and 3D engine built from a tree of nodes, scripted in GDScr
 - Godot High-Level Multiplayer: ENetMultiplayerPeer, per-node multiplayer authority, GodotSteam for Steam
 - Host or headless server: one player hosts, or run headless
 - Client-Side Prediction: written by hand
+- Netcode per Game: host only, predicted or rollback, chosen per game
 
 #### AI tooling
+- Godot Headless: load, test, import and export with no window
+- Godot Screenshots: pictures from a hidden window; headless can't draw
+- Screenshot Reviewer: takes the pictures and has an independent AI review them
 - **Community MCP servers**: no official one yet (compare Unity MCP)
 
 #### Docs
@@ -111,7 +119,7 @@ Browser games in HTML and JavaScript: Three.js or React Three Fiber in 3D, PixiJ
 - Lazy-loaded .glb chunks: load parts of the world on demand
 - **three-mesh-bvh**: fast raycasts and collision
 - Rapier: WebAssembly physics, 2D and 3D, deterministic option
-- [[Upscaling and Anti-Aliasing|frameloop="demand" + dpr={[1, 2]}]]: render only when needed, cap the pixel ratio
+- frameloop="demand" + capped dpr: render only when needed, cap the pixel ratio with `dpr={[1, 2]}`
 
 #### 2D (PixiJS v8 and Canvas 2D)
 - PixiJS: WebGPU renderer that falls back to WebGL 2, with WGSL / GLSL custom shaders
@@ -285,6 +293,12 @@ Epic's 3D engine for the highest visual fidelity and big worlds; this page cover
 
 ## Recipes
 
+### Check a Godot Game Without Playing It (aka Godot Self-Check, AI Test Loop)
+*Engines: godot · Layer: build, rendering, ai-tooling*
+How an AI checks its own Godot work, cheapest check first, before handing it to a person.
+**Use:** Godot Headless · Godot Screenshots · Independent Screenshot Review · Screenshot Reviewer · Performance Budget · GPU vs CPU Work
+**Settings:** 1. headless: it loads and its test passes, with no `SCRIPT ERROR` in the output · 2. changed how it looks → pictures, which also compile the shaders · 3. an independent reviewer on those pictures · 4. draws a lot or runs many copies → benchmark on a real graphics card · 5. tell the user what was checked, what wasn't, and what to try by hand · a small code change needs only step 1
+
 ### HD-2D Game (aka HD2D)
 *Engines: unreal, unity, godot · Layer: rendering, lighting*
 Pixel-art sprites in a lit 3D world with strong post effects, like Octopath Traveler.
@@ -294,7 +308,7 @@ Pixel-art sprites in a lit 3D world with strong post effects, like Octopath Trav
 ### Online Co-op for 2 to 16 Players (aka Co-op Multiplayer)
 *Engines: unreal, unity, godot · Layer: networking*
 Small online co-op where friends join one host, with controls that feel instant.
-**Use:** Listen Server vs Dedicated Server · Server Authority · Client-Side Prediction · Unreal Replication · Photon · Netcode for GameObjects · Godot High-Level Multiplayer
+**Use:** Listen Server vs Dedicated Server · Server Authority · Client-Side Prediction · Unreal Replication · Photon · Netcode for GameObjects · Godot High-Level Multiplayer · Netcode per Game
 **Settings:** one player hosts · the host is the authority · predict the local player, interpolate the rest · use the engine's own system first (Unreal: Replication; Unity: Netcode for GameObjects or Photon Fusion; Godot: high-level multiplayer with ENet)
 
 ### Open World 3D (aka Open World)
@@ -337,11 +351,46 @@ The client moves its own player at once and corrects when the server answers, so
 **In each engine:** Unreal: built into the Character Movement Component · Unity: built into Photon Fusion, by hand in Netcode for GameObjects · Godot: by hand
 **Combos:** Server Authority, Unreal Replication
 
+### Data in Resource Files (aka Data-Driven Design, Tuning Data, Catalog Resources)
+*Engines: godot · Layer: data*
+Every price, speed and setting lives in a `.tres` file with a typed script behind it, so the game is tuned without touching code: https://docs.godotengine.org/en/stable/tutorials/scripting/resources.html
+**Use:** shop items, enemies, stages, balance, anything you'd want to change while playtesting
+**Not for:** purely technical constants such as layer bits and shader maths: keep those in code
+**Settings:** one resource per item in one folder · the game lists the folder, so a new file is a new item with no list to update · **the file name is the ID** in saves and over the network, so renaming a released file loses saved copies
+
+- Declare the fields once with `@export` in a small Resource script; extend it for items that need more.
+- Point at an item's scene by its path (a String) when that scene points back at the resource. Direct references both ways make a load cycle.
+- Never rename an ID that players have saved, such as an achievement's.
+**Proven in:** ArcadeTogether, SidewalkSweeper, ArmyDragonCommander
+**Combos:** tres vs res, Godot 4, Netcode per Game
+
 ### Decals (aka Decal)
 *Engines: unreal, unity, godot, web · Layer: rendering*
 Projected detail like dirt, cracks and signs on top of surfaces, useful for variety without new textures: https://docs.godotengine.org/en/stable/tutorials/3d/using_decals.html
 **Use:** breaking up repeated surfaces, bullet holes, footprints
 **In each engine:** Unreal: DBuffer Decals · Unity: Decal Renderer Feature · Godot: Decal node · Web: Three.js DecalGeometry
+
+### Fast 2D Drawing (aka Custom Drawing, _draw, Cached Meshes, GPU Drawing)
+*Engines: godot · Layer: rendering*
+Drawing shapes in Godot's `_draw()` from meshes made once, instead of rebuilding them on the CPU on every call: https://docs.godotengine.org/en/stable/tutorials/2d/custom_drawing_in_2d.html
+**Use:** games drawn in code: arcade screens, vector looks, minimaps, HUD dials
+**Not for:** a handful of shapes, or a shape whose outline changes every frame (a cached mesh never gets reused)
+**Settings:** `draw_circle`, `draw_arc`, `draw_colored_polygon` and an unfilled `draw_rect` build a new GPU buffer on every call: 13 to 20 microseconds each, against about 1 for a cached mesh
+
+- **Circle:** one unit disc mesh, drawn with `draw_mesh` and moved, scaled and tinted by its transform and color.
+- **Arc:** cache a mesh per radius, sweep, point count and width. Cache it the second time it is seen, so arcs that keep changing size don't fill the cache.
+- **Triangle or dent-free quad:** `draw_primitive`. **Rectangle outline:** four filled rectangles that don't overlap.
+- **Scenery that never changes:** bake it into one mesh once; after that it is a single draw.
+- **Tile floors:** bake in chunks, such as 8×8 tiles.
+- **Screens inside the world:** redraw once per game tick, not every rendered frame, and switch off the SubViewports nobody can see.
+
+```gdscript
+static var disc := make_disc(64)   # an ArrayMesh of radius 1, built once
+func circle(p: Vector2, r: float, c: Color) -> void:
+	draw_mesh(disc, null, Transform2D(0, Vector2(r, r), 0, p), c)
+```
+**Proven in:** ArcadeTogether: its slowest cabinet went from 8.9 ms a frame to 1.0 ms or less (RTX 5070, 1920×1080), looking the same
+**Combos:** GPU vs CPU Work, Performance Budget, GPU Instancing and Batching
 
 ### Global Illumination (aka GI, Bounce Lighting)
 *Engines: unreal, unity, godot, web · Layer: lighting*
@@ -349,6 +398,32 @@ Bounced light between surfaces, useful for 3D scenes that look grounded: https:/
 **Use:** baked for static scenes, real-time for moving light
 **In each engine:** Unreal: Lumen (Lumen Lite in 5.8), baked lightmaps, Volumetric Lightmap · Unity: Surface Cache GI (real-time, 6.7), Adaptive Probe Volumes, Progressive GPU Lightmapper · Godot: SDFGI, VoxelGI, LightmapGI · Web: baked lightmaps and PMREM environment lighting in Three.js
 **Combos:** Lumen, URP vs HDRP
+
+### Godot Headless (aka Headless, --headless, Headless Tests)
+*Engines: godot · Layer: build, ai-tooling*
+Running Godot with no window, no drawing and no sound, so an AI or a build script can check a game without disturbing anyone: https://docs.godotengine.org/en/stable/tutorials/editor/command_line_tutorial.html
+**Use:** does it load, do the rules work, do two copies stay in sync, imports, bakes, exports, dedicated servers
+**Not for:** anything about looks. Headless uses a dummy renderer: no pictures, **shaders are never compiled**, GPU data reads back empty, and frame times leave out drawing → Godot Screenshots
+
+| Job | Command |
+|---|---|
+| Import new files and class names | `godot --headless --path . --import` |
+| Does a script parse? | `godot --headless --path . --check-only --script res://x.gd` |
+| Does a scene run? | `godot --headless --path . res://x.tscn --quit-after 300` |
+| Run a test | `godot --headless --path . --fixed-fps 60 --script tests/x.gd -- --my-option` |
+| Export | `godot --headless --path . --export-release "Windows Desktop" game.exe` |
+
+**Settings:** use the `_console` program on Windows, or you see no output · `--fixed-fps 60` stops waiting for real time, so a minute of play takes seconds and gives the same steps each run · your own options go after `--` and are read with `OS.get_cmdline_user_args()`
+
+- **Test script:** `extends SceneTree`, start with `run.call_deferred()` in `_initialize()`, wait with `await physics_frame`, end with `quit(1)` on failure. Don't `await` in `_init()`: it hangs.
+- **Autoloads:** a `--script` file is read before they exist, so `load()` game scenes inside the deferred function; don't `preload` scripts that use them. If that still fails, run a small test scene instead.
+- **Drive it like a player:** send `InputEventKey` through `Input.parse_input_event()`.
+- **Read the output too.** Godot can print `SCRIPT ERROR` and still exit with code 0. Always run with a time limit.
+- **Test saves apart from real ones**, or a test wipes your progress.
+- **Multiplayer on one PC:** start several headless copies, one host and the rest joining.
+- Report what headless couldn't check. "Loads with no errors" is not "looks right".
+**Proven in:** ArcadeTogether, SidewalkSweeper, ArmyDragonCommander
+**Combos:** Godot Screenshots, Performance Budget, GDScript
 
 ### Godot High-Level Multiplayer (aka Godot Multiplayer, Godot Networking)
 *Engines: godot · Layer: networking*
@@ -364,11 +439,61 @@ Godot's tree of nodes, where scenes are saved branches you instance inside other
 **In each engine:** Godot: scenes as tscn · Unity: Prefabs · Unreal: Actors with Components
 **Combos:** Godot 4, tscn, Prefabs
 
+### Godot Screenshots (aka Screenshots, Off-Screen Screenshots, Hidden Window Capture)
+*Engines: godot · Layer: rendering, ai-tooling*
+Saving pictures of a running game from a script, so an AI can see its own work, without a window jumping up on the user's screen: https://docs.godotengine.org/en/stable/tutorials/rendering/viewports.html
+**Use:** after any visual change; before and after pictures; shader checks, since a real render is the only thing that compiles them
+**Not for:** `--headless`, which draws nothing. A picture needs a real window and a graphics card, but the window can be hidden
+**Settings:** the ready-made way is the Screenshot Reviewer tool's `shoot.py`
+
+| Way | How | Good for |
+|---|---|---|
+| Off-screen window | the scene runs as normal in a borderless window at -9000, -9000; save `root.get_texture()` | the default: the whole game with menus and HUD |
+| Hidden window | `root.visible = false`, and the scene inside a SubViewport with `UPDATE_ALWAYS` | any picture size, several cameras. Not for scenes that check `current_scene`: they may not start, and the picture is blank |
+| One screen in the world | the same call on that SubViewport | an arcade cabinet's or console's picture |
+| Photo stage | a small scene with fixed cameras, light and background | characters, props and poses, always from the same angles |
+| Blender in the background | export the pose or level headless, render it in Blender | when no window may open at all; it isn't the game's own look |
+
+```gdscript
+await RenderingServer.frame_post_draw
+await RenderingServer.frame_post_draw   # the first frame can still show the old picture
+view.get_texture().get_image().save_png(path)   # view = root, or your SubViewport
+```
+
+- **Stop the fullscreen flash:** the project's fullscreen setting beats `--windowed`. Override the window settings for that run: windowed, borderless, `no_focus`, far off-screen. Use a temporary `override.cfg` or a small stand-in project that links to the real folders.
+- **Same picture every time:** seed the random numbers, use `--fixed-fps 60` and count ticks, not seconds.
+- **Set up the moment** instead of playing to it: put the player there, start the fight, then take the picture.
+- **Pick telling moments:** title, first seconds, busiest fight, menu, game over, and the worst camera angles. A quick set is 3, 10 and 30 seconds in.
+- **Look at the picture before trusting it.** A blank one saves without any error; fail the run if it is one flat color.
+- Wait for things to settle: a few frames for UI, longer for temporal anti-aliasing and particles.
+**Proven in:** ArcadeTogether, SidewalkSweeper, QwenForge
+**Combos:** Godot Headless, Independent Screenshot Review, Screenshot Reviewer
+
 ### GPU Instancing and Batching (aka Instancing, Batching, Draw Calls)
 *Engines: unreal, unity, godot, web · Layer: rendering*
 Drawing many copies of a mesh or sprite in few draw calls, useful for grass, crowds, props and bullets: https://docs.godotengine.org/en/stable/tutorials/performance/using_multimesh.html
 **Use:** anything repeated hundreds or thousands of times
 **In each engine:** Unreal: Nanite, Instanced Static Mesh / HISM · Unity: SRP Batcher, GPU Resident Drawer, BatchRendererGroup · Godot: MultiMeshInstance3D / MultiMeshInstance2D · Web: Three.js InstancedMesh, mergeGeometries, drei Instances; PixiJS ParticleContainer
+
+### GPU vs CPU Work (aka GPU vs CPU, CPU Bound, GPU Bound, Bottleneck)
+*Engines: godot · Layer: rendering, scripting*
+Deciding which processor does a job, and finding out which one is slowing the game down: https://docs.godotengine.org/en/stable/tutorials/performance/general_optimization.html
+**Use:** before optimizing anything, and when planning something with hundreds of moving parts
+**Not for:** guessing; measure first with Performance Budget
+**Settings:** find the slow side: compare the same scene in a window and with `--headless` (no drawing). Much faster headless = drawing is the problem, about the same = scripts or physics are · drawing has two costs: CPU time spent preparing it (many draw calls, new buffers) and GPU time spent on pixels (big screens, heavy shaders). Read them apart with `viewport_get_measured_render_time_cpu` and `_gpu`
+
+| Give it to | Work like |
+|---|---|
+| CPU, main thread | rules, input, scores, anything a save or the network needs |
+| CPU, worker thread | big simulations as flat packed arrays, stepped at a fixed rate; read the results only after the join |
+| GPU, shaders | looks only: movement between ticks, animation, flashes, health bars, particles |
+| GPU, MultiMesh | many copies of one model |
+| GPU, compute shader | big grids where every cell follows the same rule, such as snow, dirt or fluid |
+
+- Don't read GPU results back every frame: the CPU has to wait for them. Keep the version the rules need on the CPU.
+- A crowd needs no node or physics body per unit: simulate arrays at 30 ticks a second and let the shader blend between ticks.
+**Proven in:** ArmyDragonCommander (hundreds of soldiers: a worker-thread simulation, one MultiMesh per class, animation in the shader), SidewalkSweeper (ground cover as a compute shader)
+**Combos:** Fast 2D Drawing, GPU Instancing and Batching, Performance Budget
 
 ### Graphics APIs (aka RHI, Rendering Backend)
 *Engines: unreal, unity, godot, web · Layer: rendering, build*
@@ -382,6 +507,23 @@ Marking collision meshes in the model file so the engine builds collision on imp
 **Use:** levels and props modelled in Blender
 **In each engine:** Unreal: name prefixes UCX_ (convex), UBX_ (box), USP_ (sphere) · Godot: name suffixes like -col and -colonly · Unity: Generate Colliders on import or a Mesh Collider · Web: build colliders in Rapier or use three-mesh-bvh
 **Combos:** Blender in Game Engines
+
+### Independent Screenshot Review (aka Screenshot Review, Independent Reviewer, Fresh Eyes Review)
+*Engines: any · Layer: ai-tooling, art*
+A second AI that never saw the code judges the pictures, because the one that made a change sees what it meant to make: https://code.claude.com/docs/en/sub-agents
+**Use:** before calling a visual change done; choosing between two versions; reviewing a whole set of art
+**Not for:** motion, timing, sound or fun: a still can't show them, so a person has to play it
+**Settings:** a fresh agent with no memory of the work · it gets only the pictures, one line on the genre and what the player should be doing, and a style reference if there is one · it doesn't get the code, what changed, or your opinion · it can read pictures but can't edit anything
+
+1. Take the pictures with Godot Screenshots at the size a player sees.
+2. The reviewer says what it sees first, and only then scores Read, Fit and Quality from 0 to 10.
+3. Fix its top problem, take the same pictures again and use a **new** reviewer. The old one remembers.
+4. Stop at SHIP, or after 3 rounds: then show the user the pictures and what is left.
+
+- For before and after, name the files A and B, not old and new.
+- The user's own taste and art direction beat the reviewer's.
+- Check its claims against the picture. It can be wrong too.
+**Combos:** Screenshot Reviewer, Godot Screenshots
 
 ### Listen Server vs Dedicated Server (aka Listen Server, Dedicated Server, Player-Hosted Server, Host Mode)
 *Engines: any · Layer: networking*
@@ -417,6 +559,26 @@ Unity's own multiplayer package, server-authoritative by default: https://docs.u
 **In each engine:** Unity only · see Server Authority for the others
 **Combos:** Photon, Server Authority
 
+### Netcode per Game (aka Netcode Modes, Rollback, Rollback Netcode, Host Only)
+*Engines: godot · Layer: networking*
+Picking host-only, predicted or rollback netcode separately for each game or minigame, as a setting in its data file: https://docs.godotengine.org/en/stable/tutorials/networking/high_level_multiplayer.html
+**Use:** friend-hosted games where some parts need quicker answers than others
+
+| Mode | How it works | Pick it for |
+|---|---|---|
+| Host only | the host runs it; you see your move when the host answers | turn-like games, or where only one moment matters |
+| Predicted | the host runs it; your own moves show at once and get corrected | the default |
+| Rollback | both PCs run it and send only inputs; a late input rewinds and replays | two-player duels: fighting games, air hockey |
+
+**Settings:** keep everything that matters in one `state` dictionary of plain data, never Nodes · the host sends it about 30 times a second to players within 16 m and twice a second to everyone else · compress states over 256 bytes · packed arrays for long lists; remove finished objects
+
+- **Prediction replays the game step** several times per update, so that step may change only `state`: no nodes, files or sounds. Clients set nodes from `state` afterwards.
+- **Rollback needs a deterministic step:** whole numbers, a fixed tick and seeded random numbers. Godot's physics can't be rolled back, so those games need their own small physics.
+- **Reaction games:** each PC times its own player from the frame it showed the signal, so lag adds to nobody's time.
+- Test with fake lag, loss and jitter (80 ms, 5%), and fail on any difference between the two copies.
+**Proven in:** ArcadeTogether
+**Combos:** Client-Side Prediction, Server Authority, Godot High-Level Multiplayer, Data in Resource Files
+
 ### Normal Maps (aka MikkTSpace, Normal Map)
 *Engines: unreal, unity, godot, web, any · Layer: art, rendering*
 Surface detail baked into a texture, useful for high-poly look on low-poly meshes: https://docs.godotengine.org/en/stable/tutorials/3d/standard_material_3d.html
@@ -434,6 +596,22 @@ Skipping objects hidden behind others, useful for dense levels and cities: https
 Packing AO, roughness and metallic into one texture's channels, useful for fewer texture reads and cross-engine assets: https://docs.godotengine.org/en/stable/tutorials/3d/standard_material_3d.html
 **Use:** PBR materials exported from Blender or a texturing app
 **In each engine:** Unreal: ORM (R = AO, G = Roughness, B = Metallic) · Godot: ORMMaterial3D, same layout · Web/glTF: occlusion R, roughness G, metallic B · Unity URP: different, Metallic map with R = Metallic and A = Smoothness (1 minus roughness), AO as its own map · Blender: save packed maps as linear, albedo as sRGB
+
+### Performance Budget (aka Speed Cap, Benchmark, Frame Budget)
+*Engines: godot · Layer: rendering, build*
+A fixed limit on what one piece of the game may cost, checked by a benchmark that fails when it is passed: https://docs.godotengine.org/en/stable/classes/class_performance.html
+**Use:** games made of many similar parts (cabinets, enemies, levels), so one bad part can't hide in the average
+**Not for:** running with `--headless` or a software renderer: the numbers wouldn't be real, so the benchmark should refuse
+**Settings:** caps for one machine on an RTX 5070-class card at 1920×1080: 3 ms frame time · 2 ms GPU time · 400 draw calls · 10 ms slowest game tick · 100 KB/s network for the whole session. Set your own for your target PC
+
+- Measure an empty room first and take it off, so only the thing itself counts.
+- Vsync off, no frame cap, fixed window size, bots playing, 2 s warm-up (shaders compile on first sight), then 5 s of samples.
+- Time by the wall clock; a game timer runs slow when frames do.
+- Record the average, the 99th percentile and the worst frame. An average hides hitches.
+- Add one row per run to a CSV with the commit and the graphics card, and compare only rows from the same card.
+- Exit code 1 when anything is over its cap.
+**Proven in:** ArcadeTogether
+**Combos:** GPU vs CPU Work, Fast 2D Drawing, Godot Headless
 
 ### Photon (aka Photon Fusion, PUN, Photon Quantum)
 *Engines: unity · Layer: networking*
@@ -772,3 +950,23 @@ Epic's official Unreal Engine documentation.
 **Use:** exact feature, class and setting details
 **Link:** https://dev.epicgames.com/documentation/en-us/unreal-engine
 **Combos:** Unreal Engine 5
+
+## Utilities
+
+### Screenshot Reviewer (aka shoot.py, godot-screenshot-reviewer)
+*Engines: godot · Layer: ai-tooling, rendering*
+Two parts: `shoot.py` takes pictures of any Godot 4 scene without a window popping up, and `godot-screenshot-reviewer.md` is an independent AI reviewer that judges them. Viewports: https://docs.godotengine.org/en/stable/tutorials/rendering/viewports.html
+**Use:** after a visual change in a Godot project: take pictures, have them reviewed, fix, repeat
+**Not for:** Unity, Unreal or web games (the reviewer works on any picture, `shoot.py` doesn't); mouse-driven moments: it can only press input actions
+**Settings:** `python shoot.py <project> res://scene.tscn <output folder> --at 1,3,10 --size 1280x720 --do jump@1.5,move_right@2:0.8` · Godot's console program in `--godot` or the `GODOT` variable · keep `shoot.gd` next to `shoot.py` · it runs the scene as the real main scene · exit code 0 only if every picture was saved, isn't one flat color, and Godot printed no script or shader error · it adds an `override.cfg` to the project while it runs, removes it after, and refuses to start if there already is one · it plays with the project's normal save files
+
+**Reviewer in Claude Code:** copy `godot-screenshot-reviewer.md` into the project's `.claude/agents/` (or `~/.claude/agents/` for every project) and ask:
+
+```text
+Use the godot-screenshot-reviewer agent on <picture paths>.
+Genre: <genre>. The player should be <doing what>.
+```
+
+**In another AI:** start a new chat, paste the file's text below its `---` block, and attach the pictures.
+**Get it:** https://raw.githubusercontent.com/OolongStudios/oolong-ai-game-design-tech-stack-bible/main/Utilities/Screenshot%20Reviewer/shoot.py · `shoot.gd` and `godot-screenshot-reviewer.md` in the same folder
+**Combos:** Godot Screenshots, Independent Screenshot Review, Godot Headless

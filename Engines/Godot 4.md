@@ -14,12 +14,15 @@ Free, open-source 2D and 3D engine built from a tree of nodes, scripted in GDScr
 - [[Godot Scene Tree]]: everything is a tree of nodes; scenes instance other scenes
 - [[tscn]]: scenes saved as short text
 - [[tres vs res]]: resources as text (.tres) or binary (.res)
+- [[Data in Resource Files]]: prices, speeds and settings in .tres, one file per item
 - [[Unit Scale|1 unit = 1 m]]: ArrayMesh and glTF 2.0
 - [[Blender in Game Engines|.blend import]]: needs Blender's path in Editor Settings
 
 ## Renderer and performance
 - **Forward+ / Mobile / Compatibility**: the three renderers; Forward+ is clustered forward for desktop, with hundreds of dynamic lights
 - [[Graphics APIs|RenderingDevice]]: Vulkan, Direct3D 12 and Metal with SPIR-V shaders; OpenGL / WebGL 2 for Compatibility
+- [[GPU vs CPU Work]]: which side is slow, and what to run where
+- [[Performance Budget]]: a speed cap per part, checked by a benchmark
 - **HDR output**: HDR display output (4.7)
 - **Compositor + CompositorEffect**: custom render passes and compute
 - [[GPU Instancing and Batching|MultiMeshInstance3D]]: GPU instancing
@@ -51,6 +54,7 @@ Free, open-source 2D and 3D engine built from a tree of nodes, scripted in GDScr
 - [[Sprite Animation|Sprite2D / AnimatedSprite2D]]: with SpriteFrames, AnimationPlayer and Skeleton2D
 - **Polygon2D / Line2D / MultiMeshInstance2D**: vector and instanced 2D
 - **canvas_item shaders**: custom 2D shaders
+- [[Fast 2D Drawing|_draw() with cached meshes]]: several times faster than draw_circle and draw_arc
 - [[2D Lighting|PointLight2D · DirectionalLight2D · LightOccluder2D]]: 2D lights and shadow casters; CanvasTexture for normal maps
 - **CanvasGroup**: children blend as one when they overlap
 - **CanvasModulate**: global 2D tint, for day and night
@@ -68,8 +72,12 @@ Free, open-source 2D and 3D engine built from a tree of nodes, scripted in GDScr
 - [[Godot High-Level Multiplayer]]: ENetMultiplayerPeer, per-node multiplayer authority, GodotSteam for Steam
 - [[Listen Server vs Dedicated Server|Host or headless server]]: one player hosts, or run headless
 - [[Client-Side Prediction]]: written by hand
+- [[Netcode per Game]]: host only, predicted or rollback, chosen per game
 
 ## AI tooling
+- [[Godot Headless]]: load, test, import and export with no window
+- [[Godot Screenshots]]: pictures from a hidden window; headless can't draw
+- [[Screenshot Reviewer]]: takes the pictures and has an [[Independent Screenshot Review|independent AI review]] them
 - **Community MCP servers**: no official one yet (compare [[Unity MCP]])
 
 ## Docs

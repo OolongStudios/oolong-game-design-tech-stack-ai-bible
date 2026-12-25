@@ -2,13 +2,14 @@
 
 A vocabulary of game tech stacks for AIs that build games: engines, languages, named technologies (Nanite, Lumen, client-side prediction, prefabs), file formats and pipelines. The AI already knows most of these terms. Each note pins down what the term is, which engines use it and how, and how readable it is for an AI, so the AI picks the right technology for the job and doesn't improvise.
 
-Sibling of the [Oolong AI Level Design Bible](https://github.com/OolongStudios/oolong-ai-level-design-bible), built the same way.
+Sibling of the [Oolong AI Level Design Bible](https://github.com/OolongStudios/oolong-ai-level-design-bible), built the same way. See also the [Oolong AI Game Feel & Systems Bible](https://github.com/OolongStudios/oolong-ai-game-feel-systems-bible): why a game is fun, with exact starting values.
 
 ## Start here
 
 - **Engines:** [[Godot 4]] · [[Unity]] · [[Unreal Engine 5]] · [[HTML5 Web Games]]
 - **Tools:** [[Blender]] · [[Cascadeur]]
-- **Recipes:** [[Pick an Engine for an AI-Built Game]] · [[HD-2D Game]] · [[Open World 3D]] · [[Online Co-op for 2 to 16 Players]]
+- **Recipes:** [[Pick an Engine for an AI-Built Game]] · [[HD-2D Game]] · [[Open World 3D]] · [[Online Co-op for 2 to 16 Players]] · [[Check a Godot Game Without Playing It]]
+- **Utilities:** [[Screenshot Reviewer]]
 
 Each engine page lists every feature of that engine by topic, and links each one to the page that explains it across engines.
 
@@ -64,7 +65,8 @@ What it is and what it's useful for, in one line: https://link-to-the-official-d
 **Use:** when to reach for it
 **In each engine:** how Unreal, Unity, Godot and the web do it (techniques)
 **AI view:** what an AI can read or change (engines, languages, file formats, tools)
-**Settings:** exact values (recipes and utilities)
+**Settings:** exact values (recipes and utilities; techniques when we have tested ones)
+**Proven in:** our own games that use it this way (optional)
 ```
 
 - Keep each note short: only what helps pick and use the technology. The docs link carries the details.

@@ -36,7 +36,7 @@ Browser games in HTML and JavaScript: Three.js or React Three Fiber in 3D, PixiJ
 - [[World Streaming|Lazy-loaded .glb chunks]]: load parts of the world on demand
 - **three-mesh-bvh**: fast raycasts and collision
 - [[Physics Engines|Rapier]]: WebAssembly physics, 2D and 3D, deterministic option
-- [[Upscaling and Anti-Aliasing|frameloop="demand" + dpr={[1, 2]}]]: render only when needed, cap the pixel ratio
+- [[Upscaling and Anti-Aliasing|frameloop="demand" + capped dpr]]: render only when needed, cap the pixel ratio with `dpr={[1, 2]}`
 
 ## 2D (PixiJS v8 and Canvas 2D)
 - [[PixiJS]]: WebGPU renderer that falls back to WebGL 2, with WGSL / GLSL custom shaders

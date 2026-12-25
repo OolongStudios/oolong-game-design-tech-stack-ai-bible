@@ -2,7 +2,7 @@
 
 A vocabulary of game tech stacks for AIs that build games: engines (Unreal, Unity, Godot, web), languages, named technologies (Nanite, Lumen, client-side prediction, prefabs), file formats and pipelines. Each note pins down what the term is, which engines use it and how, and how readable it is for an AI (`ai-access`: text, mixed or binary), so the AI picks the right technology and doesn't improvise.
 
-Sibling of the [Oolong AI Level Design Bible](https://github.com/OolongStudios/oolong-ai-level-design-bible).
+Sibling of the [Oolong AI Level Design Bible](https://github.com/OolongStudios/oolong-ai-level-design-bible). See also the [Oolong AI Game Feel & Systems Bible](https://github.com/OolongStudios/oolong-ai-game-feel-systems-bible): why a game is fun, with exact starting values.
 
 ## Start here (AIs: read this)
 
@@ -10,6 +10,7 @@ Sibling of the [Oolong AI Level Design Bible](https://github.com/OolongStudios/o
   - raw: https://raw.githubusercontent.com/OolongStudios/oolong-ai-game-design-tech-stack-bible/main/ai/bible.md
   - website: https://oolongstudios.github.io/oolong-ai-game-design-tech-stack-bible/ai/bible.md
 - **Recipes** (tested combos for a job, each file includes every note it uses): `https://oolongstudios.github.io/oolong-ai-game-design-tech-stack-bible/ai/recipes/<recipe>.md`
+- **Utilities:** the [Screenshot Reviewer](Utilities/Screenshot%20Reviewer.md) takes pictures of a Godot scene without a window popping up, and has an independent AI review them
 - **Index of all of it:** https://oolongstudios.github.io/oolong-ai-game-design-tech-stack-bible/llms.txt
 - **Website:** https://oolongstudios.github.io/oolong-ai-game-design-tech-stack-bible/
 
